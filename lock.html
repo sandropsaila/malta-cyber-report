@@ -1,151 +1,46 @@
 <!DOCTYPE html>
-<html lang="en" style="background:#0a0c10;">
+<html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <title>Secure Access</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background-color: #0a0c10 !important;
-      min-height: 100vh; width: 100%;
-      display: flex; align-items: center; justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .wrap {
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 36px; padding: 40px 20px;
-      width: 100%; max-width: 320px; min-height: 100vh;
-    }
-
-    /* Lock icon */
-    .lock-icon { opacity: 0.5; }
-
-    /* PIN dots */
-    .pin-dots { display: flex; gap: 20px; align-items: center; }
-    .dot {
-      width: 13px; height: 13px; border-radius: 50%;
-      border: 2px solid #3a4255;
-      background-color: transparent;
-      transition: all 0.15s ease;
-    }
-    .dot.filled  { background-color: #e63946; border-color: #e63946; transform: scale(1.15); }
-    .dot.error   { background-color: #e63946; border-color: #e63946; animation: shake 0.45s ease; }
-    .dot.success { background-color: #2ec4b6; border-color: #2ec4b6; transform: scale(1.15); }
-
-    @keyframes shake {
-      0%,100%{transform:translateX(0);}
-      20%{transform:translateX(-7px);}
-      40%{transform:translateX(7px);}
-      60%{transform:translateX(-4px);}
-      80%{transform:translateX(4px);}
-    }
-
-    /* Keypad grid */
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 80px);
-      grid-template-rows: repeat(4, 80px);
-      gap: 12px;
-    }
-
-    .key {
-      width: 80px; height: 80px;
-      background-color: #12151c;
-      border: 1px solid #1e2430;
-      border-radius: 50%;
-      color: #d0d6e2;
-      font-size: 26px;
-      font-weight: 300;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      transition: background-color 0.1s, transform 0.1s;
-      position: relative; overflow: hidden;
-    }
-    .key:active, .key.pressed {
-      background-color: #1c2232;
-      transform: scale(0.93);
-    }
-    .key.del {
-      background-color: transparent;
-      border-color: transparent;
-      font-size: 20px;
-    }
-    .key.del:active { background-color: #12151c; border-color: #1e2430; }
-
-    /* Zero row positioning */
-    .key.zero { grid-column: 2; }
-    .key.del  { grid-column: 3; }
-
-    /* Ripple */
-    .ripple {
-      position: absolute; border-radius: 50%;
-      background: rgba(230,57,70,0.18);
-      transform: scale(0);
-      animation: ripple 0.5s linear;
-      pointer-events: none;
-    }
-    @keyframes ripple { to { transform: scale(4); opacity: 0; } }
-
-    /* Error message */
-    .msg {
-      height: 14px;
-      font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
-      color: #e63946; opacity: 0;
-      transition: opacity 0.2s;
-    }
-    .msg.show { opacity: 1; }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Malta Cyber Report</title>
+<meta name="description" content="A register of publicly reported cyber incidents, court cases and threats with a Malta connection."/>
+<meta name="theme-color" content="#0b1d3a"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Malta Cyber Report"/>
+<meta property="og:description" content="A register of publicly reported cyber incidents, court cases and threats with a Malta connection."/>
+<meta property="og:image" content="https://malta-cyber-report.vercel.app/assets/share.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="627"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="assets/eye.svg" type="image/svg+xml"/>
+<link rel="preload" href="assets/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="assets/site.css"/>
+<style>
+body{background:var(--ink);color:#fff;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.lock{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 20px;text-align:center}
+.lock img{width:112px}.lock h1{color:#fff;font-size:1.6rem}.lock p{color:#c9d5e5}
+.pin-dots{display:flex;gap:18px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #9fb2ca}
+.dot.filled{background:var(--yellow);border-color:var(--yellow)}
+.dot.error{background:#ff5a47;border-color:#ff5a47}.dot.success{background:#fff;border-color:#fff}
+.msg{min-height:1.6em;color:#ffb3a9;visibility:hidden}.msg.show{visibility:visible}
+.keypad{display:grid;grid-template-columns:repeat(3,76px);gap:12px}
+.key{height:64px;border:1px solid #4a628a;border-radius:4px;background:#14294b;color:#fff;font-size:1.5rem;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.key:hover{border-color:#9fb2ca}.key:active,.key.pressed{background:#1b62d1}
+.key.zero{grid-column:2}.key.del{font-size:1rem;background:none;border-color:transparent}
+.key:focus-visible{outline-color:var(--yellow)}
+</style>
 </head>
-<body style="background-color:#0a0c10 !important;">
-<div class="wrap">
-
-  <!-- Lock SVG -->
-  <svg class="lock-icon" width="52" height="58" viewBox="0 0 52 58" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <rect x="4" y="26" width="44" height="30" rx="5" stroke="#d0d6e2" stroke-width="2.5"/>
-    <path d="M13 26V18C13 10.82 18.82 5 26 5s13 5.82 13 13v8" stroke="#d0d6e2" stroke-width="2.5" stroke-linecap="round"/>
-    <circle cx="26" cy="40" r="3.5" fill="#d0d6e2"/>
-    <line x1="26" y1="43.5" x2="26" y2="48" stroke="#d0d6e2" stroke-width="2.5" stroke-linecap="round"/>
-  </svg>
-
-  <!-- PIN dots -->
-  <div class="pin-dots">
-    <div class="dot" id="d0"></div>
-    <div class="dot" id="d1"></div>
-    <div class="dot" id="d2"></div>
-    <div class="dot" id="d3"></div>
-  </div>
-
-  <!-- Error message -->
-  <div class="msg" id="msg">&#x2715;&nbsp; incorrect</div>
-
-  <!-- Keypad -->
-  <div class="keypad" id="keypad">
-    <div class="key" data-n="1">1</div>
-    <div class="key" data-n="2">2</div>
-    <div class="key" data-n="3">3</div>
-    <div class="key" data-n="4">4</div>
-    <div class="key" data-n="5">5</div>
-    <div class="key" data-n="6">6</div>
-    <div class="key" data-n="7">7</div>
-    <div class="key" data-n="8">8</div>
-    <div class="key" data-n="9">9</div>
-    <div class="key zero" data-n="0">0</div>
-    <div class="key del" id="delKey">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M21 5H9L2 12l7 7h12V5z" stroke="#8892a4" stroke-width="2" stroke-linejoin="round"/>
-        <line x1="14" y1="9" x2="18" y2="15" stroke="#8892a4" stroke-width="2" stroke-linecap="round"/>
-        <line x1="18" y1="9" x2="14" y2="15" stroke="#8892a4" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </div>
-  </div>
-
-</div>
+<body>
+<main class="lock">
+  <img src="assets/eye.svg" alt=""/>
+  <div><h1>Malta Cyber Report</h1><p>Enter your 4-digit PIN</p></div>
+  <div class="pin-dots" aria-hidden="true"><div class="dot" id="d0"></div><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div></div>
+  <div class="keypad" id="keypad"><button type="button" class="key" data-n="1">1</button><button type="button" class="key" data-n="2">2</button><button type="button" class="key" data-n="3">3</button><button type="button" class="key" data-n="4">4</button><button type="button" class="key" data-n="5">5</button><button type="button" class="key" data-n="6">6</button><button type="button" class="key" data-n="7">7</button><button type="button" class="key" data-n="8">8</button><button type="button" class="key" data-n="9">9</button><button type="button" class="key zero" data-n="0">0</button><button type="button" class="key del" id="delKey">Delete</button></div>
+  <div class="msg" id="msg" role="alert">That PIN is not right. Try again.</div>
+</main>
+<div class="stripes"></div>
 <script>
   // SHA-256 of "1122" — passcode never stored as plaintext
   const HASH = "b3282a2f2a28757b3a18ab833de16a9c54518c0b0cf493e3f0a7cf09386f326a";
@@ -164,18 +59,6 @@
       d.classList.remove("error","success");
       i < pin.length ? d.classList.add("filled") : d.classList.remove("filled");
     });
-  }
-
-  function addRipple(el, e) {
-    const r = document.createElement("span");
-    r.classList.add("ripple");
-    const rect = el.getBoundingClientRect();
-    const sz = Math.max(rect.width, rect.height);
-    const cx = (e.clientX ?? rect.left + rect.width/2) - rect.left - sz/2;
-    const cy = (e.clientY ?? rect.top  + rect.height/2) - rect.top  - sz/2;
-    r.style.cssText = `width:${sz}px;height:${sz}px;left:${cx}px;top:${cy}px;`;
-    el.appendChild(r);
-    setTimeout(() => r.remove(), 550);
   }
 
   async function checkPin() {
@@ -198,7 +81,6 @@
     if (locked) return;
     const key = e.target.closest(".key");
     if (!key) return;
-    addRipple(key, e);
     key.classList.add("pressed");
     setTimeout(() => key.classList.remove("pressed"), 150);
     if (key.id === "delKey") {
@@ -210,6 +92,12 @@
     if (n === undefined || pin.length >= 4) return;
     pin += n; updateDots();
     if (pin.length === 4) { locked = true; setTimeout(checkPin, 120); }
+  });
+
+  // Keyboard entry
+  document.addEventListener("keydown", e => {
+    const k = /^[0-9]$/.test(e.key) ? document.querySelector(`[data-n="${e.key}"]`) : e.key === "Backspace" ? document.getElementById("delKey") : null;
+    if (k) { e.preventDefault(); k.click(); }
   });
 </script>
 </body>

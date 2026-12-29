@@ -1,770 +1,166 @@
 <!DOCTYPE html>
-<html lang="en" style="background:#0a0c10;">
+<html lang="en">
 <head>
-  <meta charset="UTF-8"/><!-- build:1777527924 -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <title>Malta Cybersecurity Report</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-text-size-adjust: 100%; background: #0a0c10 !important; }
-    body {
-      background: #0a0c10 !important; background-color: #0a0c10 !important;
-      color: #d0d6e2 !important;
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 15px; line-height: 1.65;
-      min-height: 100vh; overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    * { color: inherit; }
-    .page-bg { background-color: #0a0c10; min-height: 100vh; width: 100%; }
-    .grid-bg {
-      position: fixed; inset: 0;
-      background-image:
-        repeating-linear-gradient(0deg,  transparent, transparent 39px, rgba(60,70,90,0.22) 40px),
-        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(60,70,90,0.22) 40px);
-      background-size: 40px 40px; pointer-events: none; z-index: 0;
-    }
-    .wrap { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 16px 80px; }
-    @media (min-width: 600px)  { .wrap { padding-left: 24px; padding-right: 24px; } }
-    @media (min-width: 1024px) { .wrap { padding-left: 40px; padding-right: 40px; } }
-
-    /* HEADER */
-    header { padding: 48px 0 36px; border-bottom: 1px solid #1f2530; background: transparent; }
-    .eyebrow { display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #e63946 !important; margin-bottom: 14px; }
-    .eyebrow::before { content:''; display:inline-block; width:20px; height:1px; background:#e63946; flex-shrink:0; }
-    h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px,14vw,96px); line-height: 0.9; letter-spacing: 2px; color: #ffffff !important; text-transform: uppercase; margin-bottom: 20px; }
-    .h1-red { color: #e63946 !important; display: block; }
-    .header-meta { display: flex; flex-direction: column; gap: 7px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6b7585 !important; }
-    @media (min-width: 600px) { .header-meta { flex-direction: row; flex-wrap: wrap; gap: 18px; } }
-    .header-meta span { display: flex; align-items: center; gap: 6px; color: #6b7585 !important; }
-    .dot { width:5px; height:5px; border-radius:50%; background:#2ec4b6; flex-shrink:0; display:inline-block; }
-
-    /* LIVE BADGE */
-    .live-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(230,57,70,0.12); border:1px solid #e63946; padding:4px 10px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#e63946 !important; }
-    .live-dot { width:6px; height:6px; border-radius:50%; background:#e63946; animation: pulse 1.5s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
-
-    /* TICKER */
-    .ticker-outer { background:#e63946 !important; overflow:hidden; padding:9px 0; position:relative; z-index:1; margin-top:36px; }
-    .ticker-inner { display:inline-block; white-space:nowrap; animation:ticker 50s linear infinite; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#fff !important; padding-left:100vw; }
-    @keyframes ticker { from{transform:translateX(0);} to{transform:translateX(-100%);} }
-
-    /* STATS */
-    .stats-strip { display:grid; grid-template-columns:repeat(2, 1fr); gap:1px; background:#1f2530; border-bottom:1px solid #1f2530; }
-    .stat-num { font-family:'Bebas Neue',sans-serif; font-size:clamp(28px,7vw,52px); line-height:1; margin-bottom:5px; }
-    .stat-box { padding:16px 12px; position:relative; }
-    @media (min-width:400px) { .stat-box { padding:20px 16px; } }
-    @media (min-width:600px) { .stat-box { padding:26px 22px; } }
-    .stat-box::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; }
-    .sb-red { background:#111318 !important; } .sb-red::after { background:#e63946; }
-    .sb-amber { background:#111318 !important; } .sb-amber::after { background:#ff9f1c; }
-    .sb-teal { background:#111318 !important; } .sb-teal::after { background:#2ec4b6; }
-
-    .sb-red .stat-num { color:#e63946 !important; }
-    .sb-amber .stat-num { color:#ff9f1c !important; }
-    .sb-teal .stat-num { color:#2ec4b6 !important; }
-    .stat-label { font-size:clamp(8px,2.5vw,10px); color:#6b7585 !important; text-transform:uppercase; letter-spacing:0.8px; line-height:1.4; margin-top:18px; padding-top:14px; border-top:1px solid #1f2530; }
-
-    /* Row: big number on the left, breakdown on the right */
-    .stat-row { display:flex; align-items:flex-start; gap:clamp(20px,4vw,48px); flex-wrap:nowrap; }
-    .stat-row .stat-num { flex-shrink:0; margin-bottom:0; }
-
-    /* Breakdown block (shared by both boxes) */
-    .stat-breakdown { flex:1; min-width:0; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; line-height:1.9; text-align:left; padding-top:6px; }
-    .stat-breakdown .row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:1px 0; break-inside:avoid; }
-    .stat-breakdown .label { text-transform:uppercase; color:#8892a6 !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .stat-breakdown .count { color:#d0d6e2 !important; font-weight:600; font-variant-numeric:tabular-nums; min-width:20px; text-align:right; flex-shrink:0; }
-    .stat-breakdown .dot { display:inline-block; width:6px; height:6px; border-radius:1px; margin-right:8px; vertical-align:middle; }
-
-    /* Multi-column variant — column-count set dynamically from JS based on row count */
-    .stat-breakdown--multi-col { column-gap:clamp(20px,3vw,40px); column-rule:1px solid #1f2530; }
-
-    /* SECTION */
-    .section { margin-bottom:52px; }
-    .mt-36 { margin-top:36px; }
-    .section-header { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:22px; padding-bottom:14px; border-bottom:1px solid #1f2530; }
-    .section-title { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:2px; text-transform:uppercase; color:#fff !important; }
-    .section-count { font-family:'IBM Plex Mono',monospace; font-size:10px; color:#6b7585 !important; border:1px solid #1f2530; padding:3px 8px; }
-
-    /* Table filters */
-    .filter-row th { background:#0d0f14 !important; padding:6px 10px !important; border-top:1px solid #1f2530; border-bottom:1px solid #1f2530; }
-    .filter-ctrl { width:100%; box-sizing:border-box; background:#0a0c10 !important; border:1px solid #1f2530; color:#d0d6e2 !important; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.5px; padding:5px 8px; outline:none; text-transform:uppercase; }
-    .filter-ctrl:focus { border-color:#e63946; }
-    .filter-ctrl::placeholder { color:#4a5568; text-transform:uppercase; }
-    select.filter-ctrl { appearance:none; -webkit-appearance:none; background-image:linear-gradient(45deg, transparent 50%, #6b7585 50%),linear-gradient(135deg, #6b7585 50%, transparent 50%); background-position:calc(100% - 12px) 50%, calc(100% - 7px) 50%; background-size:5px 5px, 5px 5px; background-repeat:no-repeat; padding-right:22px; cursor:pointer; }
-    .filter-clear { background:#e63946 !important; color:#0a0c10 !important; border:none; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; padding:5px 10px; cursor:pointer; font-weight:600; }
-    .filter-clear:hover { background:#c72c3a !important; }
-    .filter-empty td { color:#6b7585 !important; font-family:'IBM Plex Mono',monospace; font-size:12px; padding:24px 14px !important; text-align:center; }
-
-    /* LIVE NEWS SECTION */
-    .live-status { font-family:'IBM Plex Mono',monospace; font-size:12px; color:#6b7585 !important; margin-bottom:16px; display:flex; align-items:center; gap:10px; }
-    .spinner { width:14px; height:14px; border:2px solid #1f2530; border-top-color:#e63946; border-radius:50%; animation:spin 0.8s linear infinite; flex-shrink:0; }
-    @keyframes spin { to{transform:rotate(360deg);} }
-
-    .news-grid { display:grid; gap:12px; }
-    .news-card { background:#111318 !important; border:1px solid #1f2530; border-left:4px solid #e63946; padding:16px 18px; }
-    .news-card-title { font-size:14px; font-weight:600; color:#fff !important; margin-bottom:6px; line-height:1.4; }
-    .news-card-title a { color:#fff !important; text-decoration:none; }
-    .news-card-title a:hover { color:#2ec4b6 !important; }
-    .news-card-meta { font-family:'IBM Plex Mono',monospace; font-size:10px; color:#4a5568 !important; margin-bottom:8px; display:flex; gap:12px; flex-wrap:wrap; }
-    .news-card-meta span { color:#4a5568 !important; }
-    .news-source { color:#ff9f1c !important; }
-    .news-card-summary { font-size:13px; color:#b0b8cc !important; font-weight:300; line-height:1.65; }
-    .news-card-summary strong { color:#e0e6f0 !important; }
-    .news-error { font-family:'IBM Plex Mono',monospace; font-size:12px; color:#e63946 !important; padding:16px; background:#111318; border:1px solid #1f2530; }
-
-    /* TABLE */
-    .tbl-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
-    table { width:100%; border-collapse:collapse; font-size:13px; }
-    thead tr { background:#111318 !important; border-bottom:2px solid #e63946; }
-    thead th { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:#6b7585 !important; padding:10px 12px; text-align:left; white-space:nowrap; }
-    tbody tr { border-bottom:1px solid #1f2530; }
-    tbody tr:nth-child(even) { background:#0d0f14 !important; }
-    tbody tr:nth-child(odd)  { background:#0a0c10 !important; }
-    tbody td { padding:10px 12px; color:#b0b8cc !important; vertical-align:top; line-height:1.5; font-size:13px; }
-    tbody td:first-child { font-weight:600; color:#d0d6e2 !important; }
-    /* Hide less critical columns on mobile */
-    .hide-mobile { display:none; }
-    @media (min-width:600px) { .hide-mobile { display:table-cell; } }
-    .sev-pill { display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:1px; text-transform:uppercase; padding:2px 7px; border:1px solid; white-space:nowrap; }
-    .sp-crit { color:#e63946 !important; border-color:#e63946; background:rgba(230,57,70,0.1); }
-    .sp-high { color:#ff9f1c !important; border-color:#ff9f1c; background:rgba(255,159,28,0.1); }
-    .sp-med  { color:#2ec4b6 !important; border-color:#2ec4b6; background:rgba(46,196,182,0.1); }
-    .yr-tag  { font-family:'IBM Plex Mono',monospace; font-size:11px; color:#ff9f1c !important; white-space:nowrap; }
-
-    /* CARDS */
-    .incident-grid { display:grid; gap:14px; }
-    .icard { background:#111318 !important; border:1px solid #1f2530; border-left-width:4px; padding:20px 16px; }
-    @media (min-width:600px) { .icard { padding:26px 26px; } }
-    .ic-crit { border-left-color:#e63946; }
-    .ic-high  { border-left-color:#ff9f1c; }
-    .ic-med   { border-left-color:#2ec4b6; }
-    .ic-low   { border-left-color:#4a5568; }
-    .card-title { font-size:16px; font-weight:600; color:#fff !important; line-height:1.35; margin-bottom:10px; }
-    .badge-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; }
-    .badge { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; padding:3px 8px; border:1px solid; line-height:1.4; }
-    .b-crit { color:#e63946 !important; border-color:#e63946; background:rgba(230,57,70,0.1); }
-    .b-high { color:#ff9f1c !important; border-color:#ff9f1c; background:rgba(255,159,28,0.1); }
-    .b-med  { color:#2ec4b6 !important; border-color:#2ec4b6; background:rgba(46,196,182,0.1); }
-    .b-neutral { color:#6b7585 !important; border-color:#1f2530; background:transparent; }
-    .card-body { font-size:14px; color:#b0b8cc !important; font-weight:300; line-height:1.75; }
-    .card-body p { margin-bottom:10px; }
-    .card-body p:last-child { margin-bottom:0; }
-    .card-body strong { color:#e0e6f0 !important; font-weight:600; }
-    .card-meta { margin-top:18px; padding-top:16px; border-top:1px solid #1f2530; display:grid; grid-template-columns:1fr 1fr; gap:14px 12px; }
-    @media (min-width:500px) { .card-meta { grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); } }
-    .meta-key { display:block; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:#4a5568 !important; margin-bottom:3px; }
-    .meta-val { display:block; font-size:13px; color:#d0d6e2 !important; font-weight:600; }
-    .card-src { margin-top:14px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#4a5568 !important; }
-    .card-src a { color:#2ec4b6 !important; text-decoration:none; }
-    .card-src a:hover { text-decoration:underline; }
-
-    /* CONTEXT CARDS */
-    .ctx-grid { display:grid; gap:12px; }
-    @media (min-width:650px) { .ctx-grid { grid-template-columns:1fr 1fr; } }
-    .ctx-card { background:#111318 !important; border:1px solid #1f2530; padding:18px; }
-    .ctx-title { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#2ec4b6 !important; margin-bottom:12px; }
-    .ctx-card p { font-size:14px; color:#b0b8cc !important; font-weight:300; line-height:1.7; }
-    .ctx-card strong { color:#e0e6f0 !important; font-weight:600; }
-
-    /* TIMELINE */
-    .timeline { position:relative; padding-left:28px; }
-    .timeline::before { content:''; position:absolute; left:3px; top:8px; bottom:8px; width:1px; background:linear-gradient(to bottom,#e63946,#1f2530); }
-    .tl-item { position:relative; margin-bottom:26px; }
-    .tl-item:last-child { margin-bottom:0; }
-    .tl-item::before { content:''; position:absolute; left:-32px; top:5px; width:8px; height:8px; border-radius:50%; background:#e63946; border:2px solid #0a0c10; }
-    .tl-date { font-family:'IBM Plex Mono',monospace; font-size:10px; color:#ff9f1c !important; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:5px; }
-    .tl-text { font-size:14px; color:#b0b8cc !important; font-weight:300; line-height:1.7; }
-    .tl-text strong { color:#e0e6f0 !important; font-weight:600; }
-    .tl-src { margin-top:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:#4a5568 !important; }
-    .tl-src a { color:#2ec4b6 !important; text-decoration:none; }
-    .tl-src a:hover { text-decoration:underline; }
-
-    /* FOOTER */
-    footer { margin-top:56px; padding-top:24px; border-top:1px solid #1f2530; display:flex; flex-direction:column; gap:10px; background:transparent; }
-    @media (min-width:700px) { footer { flex-direction:row; justify-content:space-between; } }
-    .footer-l { font-family:'IBM Plex Mono',monospace; font-size:10px; color:#4a5568 !important; letter-spacing:1.5px; text-transform:uppercase; }
-    .footer-r { font-size:11px; color:#4a5568 !important; font-style:italic; line-height:1.6; }
-
-    @keyframes fadeUp { from{opacity:0;transform:translateY(14px);} to{opacity:1;transform:translateY(0);} }
-    header { animation:fadeUp 0.5s ease both; }
-
-    /* ── COLLAPSIBLE CARDS (news + incident + context + timeline) ── */
-    /* News feed — collapsed list */
-    .news-list-item {
-      border-bottom:1px solid #1f2530;
-      cursor:pointer;
-      transition:background 0.15s;
-    }
-    .news-list-item:first-child { border-top:1px solid #1f2530; }
-    .news-list-item:hover { background:#111318 !important; }
-    .news-list-header {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      padding:12px 4px;
-    }
-    .news-list-title {
-      font-size:13px;
-      font-weight:600;
-      color:#d0d6e2 !important;
-      line-height:1.35;
-      flex:1;
-    }
-    .news-list-arrow {
-      font-size:11px;
-      color:#4a5568 !important;
-      flex-shrink:0;
-      transition:color 0.15s;
-      font-family:'IBM Plex Mono',monospace;
-    }
-    .news-list-arrow.open { color:#2ec4b6 !important; }
-    .news-list-body {
-      display:none;
-      padding:0 4px 14px;
-    }
-    .news-list-body.open { display:block; }
-    .news-card { display:none; } /* hide old card style */
-
-    .news-card-toggle, .card-toggle, .ctx-toggle, .tl-toggle {
-      float:right; font-family:'IBM Plex Mono',monospace; font-size:10px;
-      color:#4a5568 !important; letter-spacing:1px; text-transform:uppercase;
-      margin-top:2px; cursor:pointer; transition:color 0.2s; user-select:none;
-    }
-    .news-card-toggle::after, .card-toggle::after,
-    .ctx-toggle::after, .tl-toggle::after { content:' ▸'; }
-    .news-card-toggle.open::after, .card-toggle.open::after,
-    .ctx-toggle.open::after, .tl-toggle.open::after { content:' ▾'; }
-
-    /* Incident card collapsible body */
-    .icard { cursor:pointer; }
-    .icard-body { display:none; }
-    .icard-body.open { display:block; }
-
-    /* Context card collapsible */
-    .ctx-card { cursor:pointer; }
-    .ctx-body { display:none; margin-top:10px; }
-    .ctx-body.open { display:block; }
-
-    /* Timeline item collapsible */
-    .tl-item { cursor:pointer; }
-    .tl-body { display:none; margin-top:6px; }
-    .tl-body.open { display:block; }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Malta Cyber Report</title>
+<meta name="description" content="A register of publicly reported cyber incidents, court cases and threats with a Malta connection."/>
+<meta name="theme-color" content="#0b1d3a"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Malta Cyber Report"/>
+<meta property="og:description" content="A register of publicly reported cyber incidents, court cases and threats with a Malta connection."/>
+<meta property="og:image" content="https://malta-cyber-report.vercel.app/assets/share.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="627"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="assets/eye.svg" type="image/svg+xml"/>
+<link rel="preload" href="assets/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="assets/site.css"/>
 </head>
-<body style="background-color:#0a0c10 !important; color:#d0d6e2 !important;">
-<div class="page-bg" style="background-color:#0a0c10;">
-<div class="grid-bg"></div>
-
-<div class="wrap">
-  <header style="background:transparent;">
-    <div class="eyebrow">Threat Intelligence Report</div>
-    <h1>Malta<span class="h1-red">Cyber Breaches</span></h1>
-    <div class="header-meta">
-      <span><span class="dot"></span><span id="headerDate">Loading...</span></span>
-      <span><span class="dot"></span>MaltaToday · The Shift News · Independent · Lovin Malta · Newsbook · Times of Malta · iGaming Capital · IDPC · MSS</span>
-      <span id="lastFetch"><span class="dot"></span><span id="headerSources">48 sources</span></span>
-    </div>
-    </header>
-  <div class="ai-disclaimer" role="note" style="margin:20px 0; padding:14px 16px; background:#111318; border:1px solid #ff9f1c; border-radius:4px; font-size:13px; line-height:1.6; color:#d0d6e2 !important;">
-    <strong style="color:#ff9f1c !important;">Disclaimer:</strong> The content on this site is AI-generated from publicly available sources. The entities and individuals named were not contacted to verify it.
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar"><a class="brand" href="index.html"><img src="assets/eye.svg" alt=""/>Malta Cyber Report</a><nav class="nav" aria-label="Main"><a href="index.html#incidents">Incidents</a><a href="index.html#cases">Court cases</a><a href="index.html#threats">Threats</a><a href="news.html">News</a></nav></div>
+  <div class="wrap hero">
+    <h1 id="headline">Cyber incidents with a Malta link</h1>
+    <p class="lede">Each block is one incident. Choose a year to filter the list.</p>
+    <div class="chart" id="chart" role="group" aria-label="Incidents by year"></div>
+    <div class="legend" id="key"></div>
   </div>
-  </div>
+  <div class="stripes"></div>
+</header>
+<main id="main" class="wrap">
+  <p class="note" role="note"><strong>Disclaimer:</strong> The content on this site is AI-generated from publicly available sources. The entities and individuals named were not contacted to verify it.</p>
 
+  <section id="incidents">
+    <h2>Confirmed incidents</h2>
+    <form class="filters" id="filters" onsubmit="return false">
+      <label class="q">Search<input id="fText" type="search" placeholder="Name, attack type or impact" autocomplete="off"/></label>
+      <label class="s">Sector<select id="fSector"><option value="">All sectors</option></select></label>
+      <label>Year<select id="fYear"><option value="">All years</option></select></label>
+      <label>Severity<select id="fSeverity"><option value="">All levels</option></select></label>
+    </form>
+    <div class="count"><span id="count" aria-live="polite">Loading incidents</span><button class="textbtn" id="clear" type="button" hidden>Clear filters</button></div>
+    <div class="rows grid" id="list"></div>
+  </section>
 
-
-<div class="stats-strip" style="background:#1f2530;">
-  <div class="stat-box sb-red" style="background:#111318 !important;">
-    <div class="stat-row">
-      <div class="stat-num" style="color:#e63946 !important;" id="statIncidents">—</div>
-      <div class="stat-breakdown" id="statSeverityBreakdown"></div>
-    </div>
-    <div class="stat-label" style="color:#6b7585 !important;">Confirmed Incidents · <span id="statYearRange">—</span></div>
-  </div>
-  <div class="stat-box sb-amber" style="background:#111318 !important;">
-    <div class="stat-row">
-      <div class="stat-num" style="color:#ff9f1c !important;" id="statSectors">—</div>
-      <div class="stat-breakdown stat-breakdown--multi-col" id="statSectorBreakdown"></div>
-    </div>
-    <div class="stat-label" style="color:#6b7585 !important;">Sectors Affected</div>
-  </div>
-</div>
-
-<div class="wrap">
-
-  <!-- ═══════════════════════════════
-
-<div class="wrap">
-
-  <!-- Last updated bar -->
-  <div class="section mt-36">
-    <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#6b7585 !important; display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
-      <span id="lastUpdatedText">Loading data...</span>
-      <a href="news.html" style="color:#2ec4b6 !important; text-decoration:none;">View Live News ↗</a>
-    </div>
+  <div class="cols">
+    <section id="sectors">
+      <h2>Incidents by sector</h2>
+      <p class="sub">Choose a sector to filter the list.</p>
+      <ul class="bars" id="bars"></ul>
+      <div class="figure" id="idpc" hidden></div>
+    </section>
+    <section id="news">
+      <h2>Latest news</h2>
+      <p class="sub">Recent Malta cyber coverage, including stories that are not confirmed incidents.</p>
+      <div class="rows" id="newsList" style="margin-top:14px"></div>
+      <p style="margin-top:18px"><a class="btn" href="news.html">View all news</a></p>
+    </section>
   </div>
 
-  <!-- ══ TABLE 1: CONFIRMED BREACHES ══ -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Confirmed Breaches</div>
-      <div class="section-count" id="breachCount">Loading...</div>
-      <button id="clearFilters" class="filter-clear" style="display:none;">Clear filters ✕</button>
-    </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Sector</th><th>Incident</th><th>Year</th><th>Severity</th><th class="hide-mobile">Type</th><th class="hide-mobile">Impact</th>
-          </tr>
-          <tr class="filter-row">
-            <th><select id="fSector" class="filter-ctrl"><option value="">All</option></select></th>
-            <th><input id="fIncident" class="filter-ctrl" type="text" placeholder="Search…" /></th>
-            <th><select id="fYear" class="filter-ctrl"><option value="">All</option></select></th>
-            <th><select id="fSeverity" class="filter-ctrl"><option value="">All</option></select></th>
-            <th class="hide-mobile"><input id="fType" class="filter-ctrl" type="text" placeholder="Search…" /></th>
-            <th class="hide-mobile"><input id="fImpact" class="filter-ctrl" type="text" placeholder="Search…" /></th>
-          </tr>
-        </thead>
-        <tbody id="breachBody">
-          <tr><td colspan="6" style="color:#6b7585;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:20px 14px;">Loading...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+  <section id="cases">
+    <h2>Court cases and enforcement</h2>
+    <div class="rows grid" id="caseList" style="margin-top:16px"></div>
+  </section>
 
-  <!-- ══ TABLE 2: COURT CASES & ENFORCEMENT ══ -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Court Cases &amp; Enforcement</div>
-      <div class="section-count" id="courtCount">Loading...</div>
-    </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Case</th><th>Date</th><th class="hide-mobile">Court / Body</th><th class="hide-mobile">Outcome</th><th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="courtBody">
-          <tr><td colspan="5" style="color:#6b7585;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:20px 14px;">Loading...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+  <section id="threats">
+    <h2>Threats and scam trends</h2>
+    <p class="sub">Public warnings and fraud campaigns aimed at people in Malta. These are not confirmed breaches of Maltese organisations.</p>
+    <div class="rows grid" id="threatList" style="margin-top:16px"></div>
+  </section>
 
-  <!-- ══ TABLE 3: THREAT LANDSCAPE / SCAM TRENDS ══ -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Threat Landscape &amp; Scam Trends</div>
-      <div class="section-count" id="threatCount">Loading...</div>
-    </div>
-    <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#6b7585; margin-bottom:14px; line-height:1.6;">Cyber-adjacent threats and scam campaigns targeting Maltese citizens — public warnings, ongoing fraud trends, and deepfake / vishing campaigns. Not confirmed breaches of Maltese organisations.</div>
-    <div class="tbl-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Threat</th><th>Category</th><th>First Reported</th><th>Severity</th><th class="hide-mobile">Reporting Body</th><th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="threatBody">
-          <tr><td colspan="6" style="color:#6b7585;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:20px 14px;">Loading...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- ══ TABLE 4: THREAT REPORTS & STATISTICS ══ -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Threat Reports &amp; Statistics</div>
-      <div class="section-count" id="reportCount">Loading...</div>
-    </div>
-    <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#6b7585; margin-bottom:14px; line-height:1.6;">Annual reports, national threat assessments and cybersecurity statistics from Maltese authorities. These document threat landscape trends rather than specific breach events.</div>
-    <div class="tbl-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Report</th><th>Period</th><th class="hide-mobile">Reporting Body</th><th class="hide-mobile">Scope</th><th>Published</th>
-          </tr>
-        </thead>
-        <tbody id="reportBody">
-          <tr><td colspan="5" style="color:#6b7585;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:20px 14px;">Loading...</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- ══ NEWS FEED LINK ══ -->
-  <div class="section">
-    <div style="background:#111318 !important; border:1px solid #1f2530; border-left:4px solid #e63946; padding:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-      <div>
-        <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#e63946 !important; margin-bottom:6px;">Live News Feed</div>
-        <div style="font-size:15px; font-weight:600; color:#fff !important; margin-bottom:4px;">Latest Malta Cyber Incidents</div>
-        <div id="feedMeta" style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#6b7585 !important;">Auto-updated · 48 sources · Malta-relevant only</div>
-      </div>
-      <a href="news.html" style="display:inline-flex; align-items:center; gap:8px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:#0a0c10 !important; background:#e63946; padding:10px 18px; text-decoration:none; white-space:nowrap; flex-shrink:0;">View Feed ↗</a>
-    </div>
-  </div>
-
-  <!-- ══ INCIDENT DETAIL CARDS ══ -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Incident Detail</div>
-      <div class="section-count" id="cardCount">Loading...</div>
-    </div>
-    <div id="incidentCards"></div>
-  </div>
-
-</div><!-- /wrap -->
-
+  <section id="reports">
+    <h2>Threat reports and statistics</h2>
+    <p class="sub">Annual reports and national assessments from Maltese authorities.</p>
+    <div class="rows grid" id="reportList" style="margin-top:16px"></div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p id="updated"></p>
+  <p>Compiled with Claude AI from Maltese and international news, regulators and breach trackers. <a href="news.html#sources">See all sources searched</a></p>
+</div></footer>
+<script src="assets/site.js"></script>
 <script>
-// ═══════════════════════════════════════════════
-// All content driven by data.json — single source of truth
-// ═══════════════════════════════════════════════
+(async () => {
+  let data;
+  try { data = await getData(); }
+  catch (e) { console.error(e); $('count').textContent = ''; $('list').innerHTML = loadError; return; }
 
-const SEV_PILL = { critical:'<span class="sev-pill sp-crit">Critical</span>', high:'<span class="sev-pill sp-high">High</span>', medium:'<span class="sev-pill sp-med">Medium</span>', low:'<span class="sev-pill sp-low">Low</span>' };
-const SEV_BORDER = { critical:'#e63946', high:'#ff9f1c', medium:'#2ec4b6', low:'#4a5568' };
-const STATUS_COLOR = { 'Concluded':'#2ec4b6', 'Ongoing':'#ff9f1c', 'Concluded (Pardoned)':'#2ec4b6', 'Appealed':'#ff9f1c' };
+  const incidents = (data.confirmed_incidents || []).slice().sort(byDate(when));
+  const yearOf = i => Math.max(...String(i.year).match(/\d{4}/g).map(Number));
+  const years = incidents.map(yearOf), from = Math.min(...years), to = Math.max(...years);
+  $('headline').textContent = `${incidents.length} confirmed cyber incidents with a Malta link since ${from}`;
 
-function toggleSection(id) {
-  const el  = document.getElementById(id);
-  const tog = document.getElementById('tog-' + id);
-  if (!el || !tog) return;
-  const open = el.style.display !== 'none';
-  el.style.display  = open ? 'none' : 'block';
-  tog.textContent   = open ? '▸' : '▾';
-  tog.style.color   = open ? '#4a5568' : '#2ec4b6';
-}
+  // Filters
+  const tally = (list, f) => list.reduce((o, x) => (o[f(x)] = (o[f(x)] || 0) + 1, o), {});
+  const sectors = Object.entries(tally(incidents, sector)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const options = (id, vals) => $(id).insertAdjacentHTML('beforeend', vals.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(''));
+  const usedSev = SEVS.filter(s => incidents.some(i => sevOf(i) === s));
+  options('fSector', sectors.map(([s]) => [s, s]).sort());
+  options('fYear', [...new Set(years)].sort((a, b) => b - a).map(y => [y, y]));
+  options('fSeverity', usedSev.map(s => [s, cap(s)]));
 
-function openCard(cardId) {
-  // Extract incident id from 'card-N'
-  const el  = document.getElementById(cardId);
-  const tog = document.getElementById('tog-' + cardId);
-  const num = cardId.replace('card-', '');
-  const anchor = document.getElementById('card-anchor-' + num);
-  if (el) el.style.display = 'block';
-  if (tog) { tog.textContent = '▾'; tog.style.color = '#2ec4b6'; }
-  // Scroll after short delay to let render complete
-  setTimeout(() => {
-    if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 80);
-}
-
-async function loadData() {
-  try {
-    const res  = await fetch('data.json?v=' + Date.now());
-    if (!res.ok) throw new Error('data.json not found');
-    const data = await res.json();
-
-    // ── Last updated ──
-    if (data.fetched) {
-      const d = new Date(data.fetched);
-      document.getElementById('lastUpdatedText').textContent =
-        '⟳ Last refreshed: ' + d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) +
-        ' at ' + d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}) + ' UTC';
-    }
-
-    // ── TABLE 1: Confirmed Breaches ──
-    // Sort by extracted year/date — most recent first
-    const yearKey = s => {
-      if (!s) return 0;
-      const m = String(s).match(/\d{4}/g);
-      return m ? Math.max(...m.map(Number)) : 0;
-    };
-    // Format: "Mmm-YYYY" if month is known, otherwise the raw year string
-    const formatDate = (inc) => inc.month ? `${inc.month}-${inc.year}` : inc.year;
-
-    const incidents = (data.confirmed_incidents || []).slice().sort((a, b) => yearKey(b.year) - yearKey(a.year));
-    document.getElementById('breachCount').textContent = incidents.length + ' Incidents';
-
-    // ── Populate filter dropdowns from data ──
-    const uniq = (arr) => [...new Set(arr)].filter(Boolean);
-    const populate = (id, values, sorter) => {
-      const el = document.getElementById(id);
-      const sorted = sorter ? [...values].sort(sorter) : [...values].sort();
-      sorted.forEach(v => {
-        const opt = document.createElement('option');
-        opt.value = v; opt.textContent = v;
-        el.appendChild(opt);
-      });
-    };
-    populate('fSector', uniq(incidents.map(i => i.sector)));
-    populate('fYear',   uniq(incidents.map(i => i.year)), (a,b) => yearKey(b)-yearKey(a));
-    // Severity fixed order: critical > high > medium > low
-    const SEV_ORDER_KEY = { critical:0, high:1, medium:2, low:3 };
-    populate('fSeverity', uniq(incidents.map(i => (i.severity||'high'))), (a,b) => (SEV_ORDER_KEY[a]??9)-(SEV_ORDER_KEY[b]??9));
-
-    // ── Filter state and render ──
-    const filterState = { sector:'', incident:'', year:'', severity:'', type:'', impact:'' };
-    const renderBreaches = () => {
-      const rows = incidents.filter(i => {
-        if (filterState.sector   && i.sector !== filterState.sector) return false;
-        if (filterState.year     && i.year !== filterState.year) return false;
-        if (filterState.severity && (i.severity||'high') !== filterState.severity) return false;
-        if (filterState.incident && !(i.title||'').toLowerCase().includes(filterState.incident.toLowerCase())) return false;
-        if (filterState.type     && !(i.type||'').toLowerCase().includes(filterState.type.toLowerCase())) return false;
-        if (filterState.impact   && !(i.records||'').toLowerCase().includes(filterState.impact.toLowerCase())) return false;
-        return true;
-      });
-      document.getElementById('breachCount').textContent = rows.length + (rows.length === incidents.length ? '' : ' / ' + incidents.length) + ' Incidents';
-      if (rows.length === 0) {
-        document.getElementById('breachBody').innerHTML = `<tr class="filter-empty"><td colspan="6">No incidents match the current filters.</td></tr>`;
-        return;
-      }
-      document.getElementById('breachBody').innerHTML = rows.map((inc, i) => `
-        <tr style="background:${i%2===0?'#0a0c10':'#0d0f14'} !important;">
-          <td style="color:#d0d6e2 !important; font-weight:600; white-space:nowrap;">${inc.sector}</td>
-          <td>
-            <a href="incident.html?id=${inc.id}"
-               style="color:#2ec4b6 !important; text-decoration:none; font-weight:600; line-height:1.4; display:block;">
-              ${inc.title} <span style="font-size:10px; opacity:0.6;">↗</span>
-            </a>
-          </td>
-          <td><span class="yr-tag" style="white-space:nowrap;">${formatDate(inc)}</span></td>
-          <td>${SEV_PILL[inc.severity] || SEV_PILL.high}</td>
-          <td class="hide-mobile" style="color:#b0b8cc !important;">${inc.type}</td>
-          <td class="hide-mobile" style="color:#b0b8cc !important;">${inc.records}</td>
-        </tr>`).join('');
-    };
-
-    // ── Wire filter events ──
-    const filterMap = [
-      { id:'fSector',   key:'sector',   event:'change' },
-      { id:'fIncident', key:'incident', event:'input'  },
-      { id:'fYear',     key:'year',     event:'change' },
-      { id:'fSeverity', key:'severity', event:'change' },
-      { id:'fType',     key:'type',     event:'input'  },
-      { id:'fImpact',   key:'impact',   event:'input'  }
-    ];
-    const clearBtn = document.getElementById('clearFilters');
-    const anyFilterActive = () => Object.values(filterState).some(v => v);
-    filterMap.forEach(f => {
-      document.getElementById(f.id).addEventListener(f.event, e => {
-        filterState[f.key] = e.target.value.trim();
-        clearBtn.style.display = anyFilterActive() ? 'inline-block' : 'none';
-        renderBreaches();
-      });
-    });
-    clearBtn.addEventListener('click', () => {
-      Object.keys(filterState).forEach(k => filterState[k] = '');
-      filterMap.forEach(f => document.getElementById(f.id).value = '');
-      clearBtn.style.display = 'none';
-      renderBreaches();
-    });
-    renderBreaches();
-
-    // ── TABLE 2: Court Cases ──
-    const cases = (data.court_cases || []).slice().sort((a, b) => yearKey(b.year) - yearKey(a.year));
-    document.getElementById('courtCount').textContent = cases.length + ' Cases';
-    document.getElementById('courtBody').innerHTML = cases.map((c, i) => `
-      <tr style="background:${i%2===0?'#0a0c10':'#0d0f14'} !important; cursor:pointer;" onclick="toggleSection('crt-${c.id}')">
-        <td style="color:#d0d6e2 !important; font-weight:600;">
-          <span id="tog-crt-${c.id}" style="float:right;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#4a5568;">▸</span>
-          ${c.title}
-          <div id="crt-${c.id}" style="display:none;">
-            <div style="margin-top:10px;padding-top:10px;border-top:1px solid #1f2530;font-size:13px;color:#b0b8cc !important;font-weight:300;line-height:1.7;">${c.summary}</div>
-            <div style="margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:10px;"><a href="${c.source_url}" target="_blank" style="color:#2ec4b6 !important;text-decoration:none;">${c.source_name} ↗</a></div>
-          </div>
-        </td>
-        <td><span class="yr-tag" style="white-space:nowrap;">${c.date||c.year}</span></td>
-        <td class="hide-mobile" style="color:#b0b8cc !important;font-size:13px;">${c.court}</td>
-        <td class="hide-mobile" style="color:#b0b8cc !important;font-size:13px;">${c.outcome}</td>
-        <td><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;padding:2px 7px;border:1px solid;color:${STATUS_COLOR[c.status]||'#6b7585'} !important;border-color:${STATUS_COLOR[c.status]||'#6b7585'};">${c.status}</span></td>
-      </tr>`).join('');
-
-    // ── TABLE 3: Threat Landscape / Scam Trends ──
-    const threats = data.threat_landscape || [];
-    document.getElementById('threatCount').textContent = threats.length + (threats.length === 1 ? ' Threat' : ' Threats');
-    document.getElementById('threatBody').innerHTML = threats.map((t, i) => `
-      <tr style="background:${i%2===0?'#0a0c10':'#0d0f14'} !important; cursor:pointer;" onclick="toggleSection('tl-${t.id}')">
-        <td style="color:#d0d6e2 !important; font-weight:600;">
-          <span id="tog-tl-${t.id}" style="float:right;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#4a5568;">▸</span>
-          ${t.title}
-          <div id="tl-${t.id}" style="display:none;">
-            <div style="margin-top:10px;padding-top:10px;border-top:1px solid #1f2530;font-size:13px;color:#b0b8cc !important;font-weight:300;line-height:1.7;">${t.summary}</div>
-            <div style="margin-top:8px;font-size:12px;color:#6b7585 !important;line-height:1.6;"><strong style="color:#d0d6e2 !important;">Malta connection:</strong> ${t.malta_connection}</div>
-            <div style="margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:10px;"><a href="${t.source_url}" target="_blank" style="color:#2ec4b6 !important;text-decoration:none;">${t.source_name} ↗</a></div>
-          </div>
-        </td>
-        <td style="color:#b0b8cc !important;font-size:13px;">${t.category}</td>
-        <td><span class="yr-tag" style="white-space:nowrap;">${t.first_reported}</span></td>
-        <td>${SEV_PILL[t.severity] || SEV_PILL.high}</td>
-        <td class="hide-mobile" style="color:#b0b8cc !important;font-size:13px;">${t.reporting_body}</td>
-        <td><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;padding:2px 7px;border:1px solid #ff9f1c;color:#ff9f1c !important;">${t.status}</span></td>
-      </tr>`).join('');
-
-    // ── TABLE 4: Threat Reports & Statistics ──
-    const reports = data.threat_reports || [];
-    document.getElementById('reportCount').textContent = reports.length + (reports.length === 1 ? ' Report' : ' Reports');
-    document.getElementById('reportBody').innerHTML = reports.map((r, i) => {
-      const findingsHtml = (r.key_findings || []).map(f => `<li style="margin:4px 0;">${f}</li>`).join('');
-      return `
-      <tr style="background:${i%2===0?'#0a0c10':'#0d0f14'} !important; cursor:pointer;" onclick="toggleSection('tr-${r.id}')">
-        <td style="color:#d0d6e2 !important; font-weight:600;">
-          <span id="tog-tr-${r.id}" style="float:right;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#4a5568;">▸</span>
-          ${r.title}
-          <div id="tr-${r.id}" style="display:none;">
-            <div style="margin-top:10px;padding-top:10px;border-top:1px solid #1f2530;font-size:13px;color:#b0b8cc !important;font-weight:300;line-height:1.7;">${r.summary}</div>
-            ${findingsHtml ? `<div style="margin-top:10px;font-size:12px;color:#d0d6e2 !important;"><strong>Key findings:</strong><ul style="margin:6px 0 0 20px;padding:0;color:#b0b8cc !important;line-height:1.7;">${findingsHtml}</ul></div>` : ''}
-            <div style="margin-top:8px;font-size:12px;color:#6b7585 !important;line-height:1.6;"><strong style="color:#d0d6e2 !important;">Malta connection:</strong> ${r.malta_connection}</div>
-            <div style="margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:10px;"><a href="${r.source_url}" target="_blank" style="color:#2ec4b6 !important;text-decoration:none;">${r.source_name} ↗</a></div>
-          </div>
-        </td>
-        <td><span class="yr-tag" style="white-space:nowrap;">${r.period_covered}</span></td>
-        <td class="hide-mobile" style="color:#b0b8cc !important;font-size:13px;">${r.reporting_body}</td>
-        <td class="hide-mobile" style="color:#b0b8cc !important;font-size:13px;">${r.scope}</td>
-        <td style="color:#b0b8cc !important;font-size:12px;">${r.published}</td>
-      </tr>`;
-    }).join('');
-
-    // ── Stats — all dynamic from data.json ──
-    const incidentCount  = incidents.length;
-    const sectorSet      = new Set(incidents.map(i => i.sector.split('/')[0].trim()));
-    const years          = incidents.map(i => parseInt(i.year)).filter(Boolean);
-    const minYear        = Math.min(...years);
-    const maxYear        = Math.max(...years);
-
-    document.getElementById('statIncidents').textContent = incidentCount;
-    document.getElementById('statSectors').textContent   = sectorSet.size;
-    document.getElementById('statYearRange').textContent = minYear + '–' + maxYear;
-
-    // ── Severity breakdown — count incidents per severity level ──
-    const SEV_ORDER = ['critical','high','medium','low'];
-    const SEV_LABEL = { critical:'Critical', high:'High', medium:'Medium', low:'Low' };
-    const sevCounts = { critical:0, high:0, medium:0, low:0 };
-    incidents.forEach(i => {
-      const k = (i.severity || 'high').toLowerCase();
-      if (sevCounts[k] !== undefined) sevCounts[k]++;
-    });
-    document.getElementById('statSeverityBreakdown').innerHTML = SEV_ORDER
-      .filter(k => sevCounts[k] > 0)
-      .map(k => `
-        <div class="row">
-          <span class="label"><span class="dot" style="background:${SEV_BORDER[k]};"></span>${SEV_LABEL[k]}</span>
-          <span class="count" style="color:${SEV_BORDER[k]} !important;">${sevCounts[k]}</span>
-        </div>`).join('');
-
-    // ── Sector breakdown — count incidents per top-level sector ──
-    const sectorCounts = {};
-    incidents.forEach(i => {
-      const key = i.sector.split('/')[0].trim();
-      sectorCounts[key] = (sectorCounts[key] || 0) + 1;
-    });
-    const sortedSectors = Object.entries(sectorCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-    const sectorEl = document.getElementById('statSectorBreakdown');
-    // Max 3 rows per column — compute column count from data
-    const MAX_ROWS_PER_COL = 3;
-    sectorEl.style.columnCount = Math.max(1, Math.ceil(sortedSectors.length / MAX_ROWS_PER_COL));
-    sectorEl.innerHTML = sortedSectors.map(([name, n]) =>
-      `<div class="row">
-        <span class="label">${name}</span>
-        <span class="count" style="color:#ff9f1c !important;">${n}</span>
-      </div>`
-    ).join('');
-    document.getElementById('courtCount').textContent    = cases.length + ' Cases';
-    document.getElementById('cardCount').textContent     = incidentCount + ' Events';
-
-    // ── Hydrate IDPC stat card from key_statistics ──
-    const idpcStat = (data.key_statistics || []).find(s => s.id === 'idpc-breach-notifications-2018-2023');
-    if (idpcStat) {
-      document.getElementById('statIdpcValue').textContent = idpcStat.value.toLocaleString();
-      document.getElementById('statIdpcRange').textContent = idpcStat.label_range;
-      const card = document.getElementById('statIdpcCard');
-      card.href = idpcStat.source_url;
-      card.title = idpcStat.source_name + ' — as of ' + idpcStat.as_of_date;
-    }
-
-    // ── Header & footer dates ──
-    if (data.fetched) {
-      const d    = new Date(data.fetched);
-      const nice = d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-      const time = d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-      document.getElementById('headerDate').textContent  = 'Refreshed ' + nice + ' at ' + time + ' UTC';
-      document.getElementById('footerDate').textContent  = 'Refreshed ' + nice;
-      document.getElementById('lastUpdatedText').textContent = '⟳ ' + nice + ' at ' + time + ' UTC';
-      document.getElementById('feedMeta').textContent    = 'Updated ' + nice + ' · ' + (data.sources_searched||[]).length + ' sources · Malta-relevant only';
-      document.getElementById('headerSources').textContent = (data.sources_searched||[]).length + ' sources searched';
-    }
-
-    // ── Feed meta ──
-    if (data.fetched) {
-      const d = new Date(data.fetched);
-      document.getElementById('feedMeta').textContent =
-        'Updated ' + d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) +
-        ' · 48 sources · Malta-relevant only';
-    }
-
-    // ── Incident Cards ──
-    document.getElementById('incidentCards').innerHTML = incidents.map(inc => `
-      <div id="card-anchor-${inc.id}" style="scroll-margin-top:20px;">
-        <div style="background:#111318 !important; border:1px solid #1f2530; border-left:4px solid ${SEV_BORDER[inc.severity]||'#e63946'}; margin-bottom:12px; padding:16px; cursor:pointer;" onclick="toggleSection('card-${inc.id}')">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
-            <div style="font-size:15px;font-weight:600;color:#fff !important;line-height:1.35;">${inc.title}</div>
-            <span id="tog-card-${inc.id}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#4a5568;flex-shrink:0;">▸</span>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
-            <span class="yr-tag">${inc.year}</span>
-            ${SEV_PILL[inc.severity]||''}
-            <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;padding:2px 7px;border:1px solid #1f2530;color:#6b7585 !important;">${inc.sector}</span>
-          </div>
-          <div id="card-${inc.id}" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid #1f2530;">
-            <div style="font-size:14px;color:#b0b8cc !important;font-weight:300;line-height:1.75;margin-bottom:10px;">${inc.summary}</div>
-            <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#4a5568 !important;margin-bottom:8px;">🇲🇹 ${inc.malta_connection}</div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;">
-            <a href="incident.html?id=${inc.id}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#e63946 !important;text-decoration:none;border:1px solid #e63946;padding:4px 10px;" onclick="event.stopPropagation()">Full Analysis ↗</a>
-            <a href="${inc.source_url}" target="_blank" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#2ec4b6 !important;text-decoration:none;" onclick="event.stopPropagation()">Source: ${inc.source_name} ↗</a>
-          </div>
-          </div>
-        </div>
-      </div>`).join('');
-
-  } catch(err) {
-    console.error('Failed to load data.json:', err);
-    ['breachBody','courtBody','incidentCards'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.innerHTML = '<tr><td colspan="6" style="color:#e63946;font-family:monospace;padding:16px;">⚠ Could not load data: ' + err.message + '</td></tr>';
-    });
+  // Chart
+  let cols = '';
+  for (let y = from; y <= to; y++) {
+    const list = incidents.filter(i => yearOf(i) === y).sort((a, b) => SEVS.indexOf(sevOf(b)) - SEVS.indexOf(sevOf(a)));
+    cols += `<button type="button" class="yr" data-y="${y}" aria-pressed="false" aria-label="${y}: ${plural(list.length, 'incident')}"${list.length ? '' : ' disabled'}>${list.map(i => `<i class="c-${sevOf(i)}"></i>`).join('') || '<b>0</b>'}<span>${y}</span></button>`;
   }
-}
+  $('chart').innerHTML = cols;
+  const sevCount = tally(incidents, sevOf);
+  $('key').innerHTML = usedSev.map(s => `<span class="sev"><i class="c-${s}"></i>${cap(s)}: ${sevCount[s]}</span>`).join('');
 
-loadData();
+  const max = sectors[0][1];
+  $('bars').innerHTML = sectors.map(([s, n]) => `<li><button type="button" data-s="${esc(s)}"><span>${esc(s)}</span><i style="width:${n / max * 100}%"></i><b>${n}</b></button></li>`).join('');
+
+  const render = () => {
+    const q = $('fText').value.trim().toLowerCase(), s = $('fSector').value, y = $('fYear').value, v = $('fSeverity').value;
+    const hits = incidents.filter(i => (!s || sector(i) === s) && (!y || yearOf(i) === +y) && (!v || sevOf(i) === v)
+      && (!q || [i.title, i.type, i.records, i.sector].join(' ').toLowerCase().includes(q)));
+    const on = !!(q || s || y || v);
+    $('count').textContent = on ? `Showing ${hits.length} of ${incidents.length} incidents` : `${incidents.length} incidents, newest first`;
+    $('clear').hidden = !on;
+    $('list').innerHTML = hits.map(i => row(i.title,
+      `<span>${esc(when(i))}</span>${sevTag(i)}<span>${esc(i.sector)}</span>`,
+      `${paras(i.summary)}
+       <dl class="facts">${fact('Type', i.type)}${fact('Impact', i.records)}${fact('Malta connection', i.malta_connection, 1)}</dl>
+       <div class="links"><a class="btn" href="incident.html?id=${encodeURIComponent(i.id)}">Read the full analysis</a>${src(i.source_url, i.source_name)}</div>`)).join('')
+      || '<p class="empty">No incidents match. Try fewer filters or a different search.</p>';
+    $('chart').classList.toggle('on', !!y);
+    document.querySelectorAll('.yr').forEach(b => b.setAttribute('aria-pressed', b.dataset.y === y));
+  };
+  const show = () => { render(); $('incidents').scrollIntoView(); };
+  $('filters').addEventListener('input', render);
+  $('clear').onclick = () => { $('filters').reset(); render(); };
+  $('chart').onclick = e => { const b = e.target.closest('.yr'); if (b && !b.disabled) { const y = b.dataset.y; const same = $('fYear').value === y; $('filters').reset(); $('fYear').value = same ? '' : y; same ? render() : show(); } };
+  $('bars').onclick = e => { const b = e.target.closest('button'); if (b) { $('filters').reset(); $('fSector').value = b.dataset.s; show(); } };
+  render();
+
+  const stat = (data.key_statistics || []).find(s => s.id === 'idpc-breach-notifications-2018-2023');
+  if (stat) {
+    $('idpc').hidden = false;
+    $('idpc').innerHTML = `<p><strong>${stat.value.toLocaleString('en-GB')} data breach notifications</strong> were filed with Malta's data protection commissioner (IDPC), ${esc(stat.label_range)}.</p><p>${src(stat.source_url, stat.source_name)}</p>`;
+  }
+
+  $('newsList').innerHTML = (data.live_news || []).slice().sort(byDate(n => n.date)).slice(0, 4).map(n => row(n.title.replace(/^NEW — /, ''),
+    `<span>${esc(n.date)}</span><span>${esc(n.source)}</span>`, `<p>${esc(n.summary)}</p><p>${src(n.url, n.source)}</p>`)).join('');
+
+  $('caseList').innerHTML = (data.court_cases || []).slice().sort(byDate(c => c.date || c.year)).map(c => row(c.title,
+    `<span>${esc(c.date || c.year)}</span><span>${esc(c.status)}</span><span>${esc(c.court)}</span>`,
+    `<p>${esc(c.summary)}</p><dl class="facts">${fact('Outcome', c.outcome, 1)}</dl><p>${src(c.source_url, c.source_name)}</p>`)).join('');
+
+  $('threatList').innerHTML = (data.threat_landscape || []).map(t => row(t.title,
+    `<span>${esc(t.first_reported)}</span>${sevTag(t)}<span>${esc(t.category)}</span>`,
+    `<p>${esc(t.summary)}</p><dl class="facts">${fact('Reported by', t.reporting_body)}${fact('Status', t.status)}${fact('Malta connection', t.malta_connection, 1)}</dl><p>${src(t.source_url, t.source_name)}</p>`)).join('');
+
+  $('reportList').innerHTML = (data.threat_reports || []).map(r => row(r.title,
+    `<span>${esc(r.period_covered)}</span><span></span><span>${esc(r.reporting_body)}</span>`,
+    `<p>${esc(r.summary)}</p>${(r.key_findings || []).length ? `<ul>${r.key_findings.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}<dl class="facts">${fact('Scope', r.scope)}${fact('Published', r.published)}${fact('Malta connection', r.malta_connection, 1)}</dl><p>${src(r.source_url, r.source_name)}</p>`)).join('');
+
+  if (data.fetched) $('updated').textContent = 'Last updated ' + updated(data.fetched);
+  if (location.hash && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
+})();
 </script>
-
-  <div class="ticker-outer" style="background:#e63946 !important; margin-top:36px;">
-    <span class="ticker-inner" style="color:#fff !important;">
-      ⚠ MGA systems breached — March 2026 &nbsp;·&nbsp;
-      Melita national DDoS extortion attack — January 2021 &nbsp;·&nbsp;
-      MTCA leaks 7,000 company records — November 2025 &nbsp;·&nbsp;
-      Saint James Hospital cyberattack — April 2025 &nbsp;·&nbsp;
-      Fast Track CRM breach exposes KYC data — October 2025 &nbsp;·&nbsp;
-      The Mill Adventure API flaw hits 800K+ players — March 2025 &nbsp;·&nbsp;
-      MSS: phishing, ransomware &amp; DDoS surged in 2023–2024 &nbsp;·&nbsp;
-      C-Planet: 330K+ voter records leaked — 2020 &nbsp;·&nbsp;
-      BOV €13M cyber heist — February 2019 &nbsp;·&nbsp;
-      FreeHour ethical hacking case triggers law reform — 2022–2025 &nbsp;·&nbsp;
-      544 breach notifications filed with IDPC (May 2018 – Oct 2023) &nbsp;·&nbsp;
-    </span>
-  </div>
-
-  <div style="margin-top:32px; padding:20px; background:#111318; border:1px solid #1f2530; border-radius:6px; text-align:center;">
-    <a id="statIdpcCard" href="#" target="_blank" rel="noopener" style="text-decoration:none; display:inline-block;" title="Click to view source">
-      <span style="font-family:'IBM Plex Mono',monospace; font-size:28px; font-weight:700; color:#e63946 !important; letter-spacing:1px;" id="statIdpcValue">—</span>
-      <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#6b7585 !important; letter-spacing:1.5px; text-transform:uppercase; margin-left:12px;">
-        IDPC Breach Notifications · <span id="statIdpcRange">—</span> <span style="opacity:0.6;">↗ source</span>
-      </span>
-    </a>
-  </div>
-
-  <footer style="background:transparent;">
-    <div class="footer-l">Malta Cybersecurity Report · <span id="footerDate">—</span> · Live feed powered by Claude AI</div>
-    <div class="footer-r">Sources: MaltaToday, The Shift News, Independent, Lovin Malta, Newsbook, Times of Malta, iGaming Capital, MSS, IDPC, noyb, Daphne Foundation, SecurityWeek, GTG Advocates, MTCA, Saint James Hospital, SIGMA World, iGaming Business, Brave New Coin</div>
-  </footer>
-
-</div>
-</div>
-
 </body>
 </html>
