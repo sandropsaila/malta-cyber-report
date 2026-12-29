@@ -6,9 +6,9 @@
     { "src": "assets/**", "use": "@vercel/static" }
   ],
   "routes": [
-    { "src": "/", "dest": "/lock.html" },
-    { "src": "/index", "dest": "/lock.html" },
-    { "src": "/lock.html", "dest": "/lock.html" },
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/index", "dest": "/index.html" },
+    { "src": "/lock.html", "status": 302, "headers": { "Location": "/" } },
     { "src": "/index.html", "dest": "/index.html" },
     { "src": "/news.html", "dest": "/news.html" },
     { "src": "/incident.html", "dest": "/incident.html" },
