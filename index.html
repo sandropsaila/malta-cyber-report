@@ -125,7 +125,7 @@
       `<span>${esc(when(i))}</span>${sevTag(i)}<span>${esc(i.sector)}</span>`,
       `${paras(i.summary)}
        <dl class="facts">${fact('Type', i.type)}${fact('Impact', i.records)}${fact('Malta connection', i.malta_connection, 1)}</dl>
-       <div class="links"><a class="btn" href="incident.html?id=${encodeURIComponent(i.id)}">Read the full analysis</a>${src(i.source_url, i.source_name)}</div>`)).join('')
+       <div class="links"><a class="btn" href="incident.html?id=${encodeURIComponent(i.id)}">View full incident</a>${src(i.source_url, i.source_name)}</div>`)).join('')
       || '<p class="empty">No incidents match. Try fewer filters or a different search.</p>';
     $('chart').classList.toggle('on', !!y);
     document.querySelectorAll('.yr').forEach(b => b.setAttribute('aria-pressed', b.dataset.y === y));

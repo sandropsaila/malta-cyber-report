@@ -66,9 +66,6 @@
     </dl>
     <section class="prose"><h2>What happened</h2>${paras(inc.summary)}<p>${src(inc.source_url, inc.source_name)}</p></section>
     ${part('Malta connection', inc.malta_connection)}
-    ${part('How it could have been prevented', a.prevention)}
-    ${part('How it could have been detected earlier', a.detection)}
-    ${part('Recommended improvements', a.improvement)}
     ${(a.monitoring_controls || []).length ? `<section class="prose"><h2>Recommended monitoring controls</h2><ul>${a.monitoring_controls.map(c => `<li>${esc(c)}</li>`).join('')}</ul></section>` : ''}`;
   const link = (i, c, t) => i ? `<a class="${c}" href="incident.html?id=${encodeURIComponent(i.id)}"><small>${t}</small>${esc(i.title.split('—')[0].trim())}, ${esc(when(i))}</a>` : '';
   $('pager').innerHTML = link(all[at - 1], 'prev', 'Newer incident') + link(all[at + 1], 'next', 'Older incident');
