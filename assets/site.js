@@ -19,6 +19,12 @@ const sector = i => i.sector.split('/')[0].trim();
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const updated = d => new Date(d).toLocaleString('en-GB', {day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'}) + ' UTC';
 const src = (url, name) => /^https?:/.test(url || '') ? `<a href="${esc(url)}" target="_blank" rel="noopener">Source: ${esc(name)}</a>` : '';
+// All links for a record: uses its sources list, or the single source_url / url
+const srcs = x => {
+  const l = (x.sources || []).filter(s => /^https?:/.test(s.url));
+  if (!l.length) return src(x.source_url || x.url, x.source_name || x.source);
+  return `<span>${l.length > 1 ? 'Sources' : 'Source'}: ` + l.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(', ') + '</span>';
+};
 const fact = (k, v, wide) => v ? `<div${wide ? ' class="wide"' : ''}><dt>${k}</dt><dd>${esc(v)}</dd></div>` : '';
 const row = (title, meta, body) => `<details class="row"><summary><span class="t">${esc(title)}</span><span class="m">${meta}</span></summary><div class="more">${body}</div></details>`;
 const getData = async () => {

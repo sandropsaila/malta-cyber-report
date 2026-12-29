@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="assets/eye.svg" type="image/svg+xml"/>
 <link rel="preload" href="assets/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/site.css?v=2"/>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
   <p id="updated"></p>
   <p>Compiled with Claude AI from Maltese and international news, regulators and breach trackers. <a href="news.html#sources">See all sources searched</a></p>
 </div></footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
 <script>
 (async () => {
   let data;
@@ -64,7 +64,7 @@
       <div class="sec"><dt>Sector</dt><dd>${esc(inc.sector)}</dd></div>
       <div class="wide"><dt>Impact</dt><dd>${esc(inc.records)}</dd></div>
     </dl>
-    <section class="prose"><h2>What happened</h2>${paras(inc.summary)}<p>${src(inc.source_url, inc.source_name)}</p></section>
+    <section class="prose"><h2>What happened</h2>${paras(inc.summary)}<p>${srcs(inc)}</p></section>
     ${part('Malta connection', inc.malta_connection)}
     ${(a.monitoring_controls || []).length ? `<section class="prose"><h2>Recommended monitoring controls</h2><ul>${a.monitoring_controls.map(c => `<li>${esc(c)}</li>`).join('')}</ul></section>` : ''}`;
   const link = (i, c, t) => i ? `<a class="${c}" href="incident.html?id=${encodeURIComponent(i.id)}"><small>${t}</small>${esc(i.title.split('—')[0].trim())}, ${esc(when(i))}</a>` : '';

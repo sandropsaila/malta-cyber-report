@@ -142,13 +142,14 @@ G. NIMBLE INTELLIGENCE SWEEP (when running via Claude Chat/App with MCP access):
      breachsense.com month pages for structured victim data with country codes
    - For ambiguous ".mt" domains: Malta always has .com.mt / .gov.mt / .edu.mt / .org.mt;
      Brazilian Mato Grosso uses .mt.gov.br — never confuse the two
-   This is how Tax-MT/Play ransomware was discovered in July 2026, missed by 6 prior
-   standard-search sweeps.
+   - "MT" is also the US postal code for Montana. Trackers tag Montana firms as MT. Example:
+     Tax-MT (tax-mt.com, Play, July 2026) is in Billings, Montana and was wrongly listed as
+     Maltese. Open the victim's own website and confirm it is in Malta before including it.
 
 For EACH category A-I run at least one dedicated query (skip G on automated backend runs
 that lack MCP access — the automated Claude API cannot call Nimble tools). Do NOT rely on a
 single broad "Malta cyberattack" search — that is exactly what missed the Intercomp Malta /
-Akira and Tax-MT / Play incidents.
+Akira incident.
 A breach with ONLY a dark web leak-site listing and NO news coverage still qualifies and MUST
 be included if the victim domain or organisation is Maltese.
 

@@ -80,7 +80,7 @@ h2{font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
 .facts dt{font-size:.875rem;color:var(--muted)}
 .facts dd{color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
-.links a{display:inline-flex;align-items:center;min-height:44px}
+.more span>a,.prose span>a{display:inline-block;padding:4px 0}
 .btn,.links a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;background:var(--blue);color:#fff;border-radius:4px;font-weight:600;text-decoration:none}
 .btn:hover{background:#083e8e}
 .empty{padding:28px 0;color:var(--muted)}

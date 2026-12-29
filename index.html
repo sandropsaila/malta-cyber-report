@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="assets/eye.svg" type="image/svg+xml"/>
 <link rel="preload" href="assets/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/site.css?v=2"/>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -80,7 +80,7 @@
   <p id="updated"></p>
   <p>Compiled with Claude AI from Maltese and international news, regulators and breach trackers. <a href="news.html#sources">See all sources searched</a></p>
 </div></footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
 <script>
 (async () => {
   let data;
@@ -125,7 +125,7 @@
       `<span>${esc(when(i))}</span>${sevTag(i)}<span>${esc(i.sector)}</span>`,
       `${paras(i.summary)}
        <dl class="facts">${fact('Type', i.type)}${fact('Impact', i.records)}${fact('Malta connection', i.malta_connection, 1)}</dl>
-       <div class="links"><a class="btn" href="incident.html?id=${encodeURIComponent(i.id)}">View full incident</a>${src(i.source_url, i.source_name)}</div>`)).join('')
+       <div class="links"><a class="btn" href="incident.html?id=${encodeURIComponent(i.id)}">View full incident</a>${srcs(i)}</div>`)).join('')
       || '<p class="empty">No incidents match. Try fewer filters or a different search.</p>';
     $('chart').classList.toggle('on', !!y);
     document.querySelectorAll('.yr').forEach(b => b.setAttribute('aria-pressed', b.dataset.y === y));
@@ -144,19 +144,19 @@
   }
 
   $('newsList').innerHTML = (data.live_news || []).slice().sort(byDate(n => n.date)).slice(0, 4).map(n => row(n.title.replace(/^NEW — /, ''),
-    `<span>${esc(n.date)}</span><span>${esc(n.source)}</span>`, `<p>${esc(n.summary)}</p><p>${src(n.url, n.source)}</p>`)).join('');
+    `<span>${esc(n.date)}</span><span>${esc(n.source)}</span>`, `<p>${esc(n.summary)}</p><p>${srcs(n)}</p>`)).join('');
 
   $('caseList').innerHTML = (data.court_cases || []).slice().sort(byDate(c => c.date || c.year)).map(c => row(c.title,
     `<span>${esc(c.date || c.year)}</span><span>${esc(c.status)}</span><span>${esc(c.court)}</span>`,
-    `<p>${esc(c.summary)}</p><dl class="facts">${fact('Outcome', c.outcome, 1)}</dl><p>${src(c.source_url, c.source_name)}</p>`)).join('');
+    `<p>${esc(c.summary)}</p><dl class="facts">${fact('Outcome', c.outcome, 1)}</dl><p>${srcs(c)}</p>`)).join('');
 
   $('threatList').innerHTML = (data.threat_landscape || []).map(t => row(t.title,
     `<span>${esc(t.first_reported)}</span>${sevTag(t)}<span>${esc(t.category)}</span>`,
-    `<p>${esc(t.summary)}</p><dl class="facts">${fact('Reported by', t.reporting_body)}${fact('Status', t.status)}${fact('Malta connection', t.malta_connection, 1)}</dl><p>${src(t.source_url, t.source_name)}</p>`)).join('');
+    `<p>${esc(t.summary)}</p><dl class="facts">${fact('Reported by', t.reporting_body)}${fact('Status', t.status)}${fact('Malta connection', t.malta_connection, 1)}</dl><p>${srcs(t)}</p>`)).join('');
 
   $('reportList').innerHTML = (data.threat_reports || []).map(r => row(r.title,
     `<span>${esc(r.period_covered)}</span><span></span><span>${esc(r.reporting_body)}</span>`,
-    `<p>${esc(r.summary)}</p>${(r.key_findings || []).length ? `<ul>${r.key_findings.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}<dl class="facts">${fact('Scope', r.scope)}${fact('Published', r.published)}${fact('Malta connection', r.malta_connection, 1)}</dl><p>${src(r.source_url, r.source_name)}</p>`)).join('');
+    `<p>${esc(r.summary)}</p>${(r.key_findings || []).length ? `<ul>${r.key_findings.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}<dl class="facts">${fact('Scope', r.scope)}${fact('Published', r.published)}${fact('Malta connection', r.malta_connection, 1)}</dl><p>${srcs(r)}</p>`)).join('');
 
   if (data.fetched) $('updated').textContent = 'Last updated ' + updated(data.fetched);
   if (location.hash && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();

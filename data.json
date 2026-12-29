@@ -9,11 +9,11 @@
       "severity": "critical",
       "sector": "Financial Services",
       "type": "Data breach / Cyberattack / Service disruption",
-      "records": "Customer data breach confirmed (scope being established); internet & mobile banking suspended",
-      "summary": "On 27 December 2026, Bank of Valletta (BOV) \u2014 Malta's largest bank \u2014 detected suspicious activity linked to a cybersecurity incident and, as a precautionary measure shortly after midnight on 28 December, temporarily suspended its BOV Internet Banking and BOV Mobile Banking services. Later on 28 December, BOV chairman Gordon Cordina and CEO Kenneth Farrugia issued a video statement confirming a BREACH OF CUSTOMER DATA, with the bank still working to establish its full extent. Branches, ATMs and POS terminals remained operational. By 29 December, online banking and mobile app services remained suspended for a second day; the bank announced extended branch hours at 15 locations (including Victoria in Gozo) until 18:00, prioritised salary and pension payment processing, and temporarily suspended previously-announced cheque and over-the-counter transfer fees that were due to take effect in early January 2027. The Central Bank of Malta stepped in to assist the broader banking system with critical payment processing and operational resiliency. Finance Minister Clyde Caruana confirmed the MFSA was in direct contact with banks and that the foreign ministry was pressuring overseas service providers to help restore services. Virtu Ferries, Gozo Highspeed, and Malta Public Transport reported payment-processing problems involving BOV cards. The incident forms part of a wider week-long cyber threat campaign targeting Maltese banking infrastructure (see related APS Bank and FimBank entries).",
-      "malta_connection": "Bank of Valletta is Malta's largest bank, systemically important to the Maltese economy. The bank is majority-owned by the Government of Malta via the Ministry for Finance. BOV is the primary salary and pension disbursement channel for a significant share of Malta's workforce and retired population, making service disruption nationally significant. This is the second major cyber incident for BOV following the February 2019 \u20ac13M nation-state cyber heist.",
-      "source_name": "The Malta Independent \u00b7 Times of Malta \u00b7 Newsbook \u00b7 Malta Business Weekly \u00b7 TVM News",
-      "source_url": "https://thebusinesspicture.com/2026/12/28/bov-announces-data-breach-after-suspending-services-over-cyberattack-fears/",
+      "records": "Confidentiality of certain customer information affected; extent still being established. Internet and mobile banking suspended.",
+      "summary": "On 27 December 2026, Bank of Valletta (BOV) detected suspicious activity and suspended its internet and mobile banking services as a precaution. In a market announcement on 28 December, the bank said the confidentiality of certain customer information had been affected. It said it had found no evidence of unauthorised transactions or changes to account balances. Branches, ATMs and card payments continued to operate. On 29 December, with online services still suspended, BOV announced that 15 branches would open until 18:00 the next day, that salaries and pensions were being prioritised, and that new charges on cheques and over-the-counter transfers were on hold.",
+      "malta_connection": "BOV is a Maltese bank listed on the Malta Stock Exchange. The Government of Malta is its largest shareholder, with 25.0% of the share capital at 31 December 2025. BOV was also the target of a \u20ac13 million cyber theft in February 2019.",
+      "source_name": "BOV company announcement \u00b7 Newsbook \u00b7 The Business Picture \u00b7 BOV Annual Report 2025 (shareholding)",
+      "source_url": "https://cdn.borzamalta.com.mt/download/announcements/BOV619.pdf",
       "analysis": {
         "monitoring_controls": [
           "24/7 SOC with EDR on all endpoints and SIEM correlation across network, identity and endpoint telemetry",
@@ -25,7 +25,25 @@
           "Threat intelligence sharing with ECB SSM and ENISA financial sector working groups",
           "Customer communication templates pre-drafted for rapid breach disclosure"
         ]
-      }
+      },
+      "sources": [
+        {
+          "name": "BOV company announcement",
+          "url": "https://cdn.borzamalta.com.mt/download/announcements/BOV619.pdf"
+        },
+        {
+          "name": "Newsbook",
+          "url": "https://newsbook.com.mt/en/bov-suspends-new-fees-extends-opening-hours-after-data-breach/"
+        },
+        {
+          "name": "The Business Picture",
+          "url": "https://thebusinesspicture.com/2026/12/28/bov-announces-data-breach-after-suspending-services-over-cyberattack-fears/"
+        },
+        {
+          "name": "BOV Annual Report 2025 (shareholding)",
+          "url": "https://rizzofarrugia.com/wp-content/uploads/bov_annual_report_2025.pdf"
+        }
+      ]
     },
     {
       "id": 21,
@@ -34,11 +52,11 @@
       "month": "Dec",
       "severity": "high",
       "sector": "Financial Services",
-      "type": "Service disruption / Precautionary suspension amid cyber threat campaign",
-      "records": "No confirmed breach; service suspensions as precautionary measure",
-      "summary": "On the night of 23-24 December 2026, APS Bank temporarily suspended its myAPS internet and mobile banking services as a defensive measure following reports of coordinated cyber threats targeting Maltese banking infrastructure. Most services were restored by Christmas Eve morning, though bill payments and donations remained unavailable. On 28 December, APS restricted access to its online banking platform from OUTSIDE Malta as a further precaution, affecting Maltese workers abroad who were greeted with a 'The platform is currently unavailable' message in the mobile banking app. The APS restrictions came to light through Maltese expats on social media before being formally acknowledged. APS described its measures throughout as precautionary rather than responsive to a confirmed breach. The incident paralleled disruptions at Bank of Valletta (confirmed breach) and FimBank (service disruptions), indicating a coordinated campaign against Malta's banking sector. The MFSA was reported to be in active contact with all affected institutions.",
-      "malta_connection": "APS Bank is Malta's third-largest bank and a significant retail banking provider, serving many Maltese customers domestically and abroad. The geographic restriction (blocking access from outside Malta) specifically affected the Maltese diaspora \u2014 workers in other EU countries who rely on remote access to their home banking. APS is regulated by the Malta Financial Services Authority (MFSA) and falls under NIS2 Essential Entity obligations.",
-      "source_name": "The Malta Independent \u00b7 The Shift News \u00b7 Newsbook \u00b7 Malta Business Weekly",
+      "type": "Precautionary service suspension",
+      "records": "No breach reported; online services suspended or restricted as a precaution",
+      "summary": "APS Bank paused its myAPS web and mobile services overnight on 23\u201324 December 2026 as a defensive measure. Most payment tools came back online, while bill payments and donations stayed paused for longer. On 28 December the bank temporarily restricted access to myAPS from outside Malta. It told customers they could still access their accounts and make payments.",
+      "malta_connection": "APS Bank is a Maltese bank supervised in Malta. The restriction affected customers using the service from abroad.",
+      "source_name": "The Malta Independent \u00b7 MaltaToday \u00b7 TVMnews",
       "source_url": "https://www.independent.com.mt/articles/2026-12-24/local-news/APS-Bank-and-BOV-hit-by-outages-amid-cyber-threats-6736295746",
       "analysis": {
         "monitoring_controls": [
@@ -49,19 +67,33 @@
           "Coordination channel with other Maltese banks for sector-wide threat response",
           "Social media monitoring for emerging customer-reported issues"
         ]
-      }
+      },
+      "sources": [
+        {
+          "name": "The Malta Independent",
+          "url": "https://www.independent.com.mt/articles/2026-12-24/local-news/APS-Bank-and-BOV-hit-by-outages-amid-cyber-threats-6736295746"
+        },
+        {
+          "name": "MaltaToday",
+          "url": "https://www.maltatoday.com.mt/news/national/146564/cyber_threats_continue_to_disrupt_banking_services_in_malta"
+        },
+        {
+          "name": "TVMnews",
+          "url": "https://tvmnews.mt/en/news/cyberattacks-this-month-mfsa-had-warned-banks-about-the-threat/"
+        }
+      ]
     },
     {
       "id": 22,
-      "title": "FimBank \u2014 Digital Service Disruption During Malta Banking Cyber Campaign",
+      "title": "FIMBank \u2014 Online Services Unavailable After Cybersecurity Incident",
       "year": "2026",
       "month": "Dec",
       "severity": "medium",
       "sector": "Financial Services",
-      "type": "Service disruption amid coordinated cyber threat campaign",
-      "records": "No confirmed breach publicly disclosed; digital services temporarily suspended",
-      "summary": "During the week-long cyber threat campaign targeting Maltese banking infrastructure in late December 2026, FimBank also suspended certain digital services. The bank formed part of the cluster of Maltese financial institutions (alongside Bank of Valletta and APS Bank) affected by the coordinated cyber threat targeting Malta's banking sector. HSBC Malta and BNF Bank publicly stated they remained UNAFFECTED by the campaign. MaltaToday confirmed the week-long nature of the threat campaign and FimBank's involvement among the affected institutions.",
-      "malta_connection": "FimBank plc is a Malta-licensed bank specializing in international trade finance and factoring, headquartered in St Julian's. Regulated by the MFSA. The simultaneous disruption across three Maltese banks (BOV, APS, FimBank) during a single campaign suggests a sector-targeted threat actor.",
+      "type": "Cybersecurity incident / Service disruption",
+      "records": "FIMBank Direct and Easisave unavailable; no data breach reported",
+      "summary": "In late December 2026, MaltaToday reported that FIMBank Direct and Easisave were temporarily unavailable after a cybersecurity incident. The disruption came during a week of cyber threats against banking services in Malta that also affected Bank of Valletta and APS Bank. HSBC Malta and BNF Bank were reported as unaffected.",
+      "malta_connection": "FIMBank is a Malta-based bank.",
       "source_name": "MaltaToday",
       "source_url": "https://www.maltatoday.com.mt/news/national/146564/cyber_threats_continue_to_disrupt_banking_services_in_malta",
       "analysis": {
@@ -73,30 +105,13 @@
           "Correspondent bank cyber hygiene assurance",
           "Incident reporting to MFSA under operational resilience framework"
         ]
-      }
-    },
-    {
-      "id": 19,
-      "title": "Tax-MT \u2014 Play Ransomware, Listed on Dark Web Leak Site",
-      "year": "2026",
-      "month": "Jul",
-      "severity": "high",
-      "sector": "Technology / IT Services",
-      "type": "Ransomware (Play) / Double extortion",
-      "records": "Undisclosed \u2014 accounting client data at risk",
-      "summary": "Tax-MT (tax-mt.com), a Maltese accounting and tax-services firm, was listed as a victim on the Play ransomware group's dark web leak site on 22 July 2026. The listing was surfaced via Legal-ISAC RansomWatch and breachsense.com \u2014 Malta country-tagged (MT), Business Services sector. Play is one of the most active ransomware operations of 2025-2026, typically gaining initial access via unpatched SSL VPN appliances (Fortinet, SonicWall, Cisco ASA) or compromised RDP credentials, and follows a double-extortion playbook: exfiltrating data before deploying encryption, then threatening to publish stolen files if a ransom is not paid. The victim's exposed content had not been public-sampled at the time of listing. As an accounting-services provider, a compromise carries direct data-protection risk for the firm's Maltese business clients, including sensitive tax filings, VAT records and financial statements.",
-      "malta_connection": "tax-mt.com is a Maltese accounting and tax firm operating under Maltese jurisdiction. Detected via Nimble country-filtered search (country=MT) on Legal-ISAC RansomWatch and breachsense.com \u2014 not surfaced by standard web search or Maltese news portals at the time of discovery.",
-      "source_name": "Legal-ISAC RansomWatch \u00b7 breachsense.com (Play leak site)",
-      "source_url": "https://www.breachsense.com/breaches/2026/july/",
-      "analysis": {
-        "monitoring_controls": [
-          "VPN / SSL-VPN patch-compliance monitoring (Fortinet, SonicWall, Cisco advisories)",
-          "EDR with behavioural ransomware detection and mass file-rename alerts",
-          "Immutable offline backups with regular restore testing",
-          "Dark-web leak-site monitoring (Legal-ISAC RansomWatch, breachsense) for own + client domains",
-          "Phishing-resistant MFA on all remote access; RDP disabled or gated"
-        ]
-      }
+      },
+      "sources": [
+        {
+          "name": "MaltaToday",
+          "url": "https://www.maltatoday.com.mt/news/national/146564/cyber_threats_continue_to_disrupt_banking_services_in_malta"
+        }
+      ]
     },
     {
       "id": 16,
@@ -105,10 +120,10 @@
       "severity": "high",
       "sector": "Technology / iGaming",
       "type": "Ransomware / Credential theft (infostealer-enabled)",
-      "records": "Internal files, emails and financial records exfiltrated",
-      "summary": "On 5 April 2025 the HELLCAT ransomware group published LeoVegas Group \u2014 an MGA-licensed online gaming operator \u2014 as one of four new victims, alongside HighWire Press, Asseco Poland and Racami. HudsonRock researchers confirmed all four breaches stemmed from Atlassian Jira credentials harvested by infostealer malware (StealC, Raccoon, Redline, Lumma Stealer) months before the attack. HELLCAT moved laterally inside Jira, exfiltrated internal files, emails and financial records, and threatened to leak the data unless ransoms were paid. This is the same credential-reuse playbook HELLCAT used against Jaguar Land Rover, Telefonica, Schneider Electric and Orange.",
+      "records": "HELLCAT claims to have taken internal files, communications and financial records",
+      "summary": "On 5 April 2025 the HELLCAT ransomware group listed LeoVegas Group as one of four new victims, alongside HighWire Press, Asseco Poland and Racami. Hudson Rock said all four breaches stemmed from Jira credentials harvested by infostealer malware. HELLCAT claimed to have stolen internal files, communications and financial records. The same approach was linked to earlier attacks on Jaguar Land Rover, Telef\u00f3nica, Schneider Electric and Orange.",
       "malta_connection": "LeoVegas Group holds an MGA (Malta Gaming Authority) Remote Gaming Licence and operates under Maltese gaming law, placing this incident squarely within MGA jurisdiction. It illustrates the exposure of any MGA-licensed operator that relies on Atlassian Jira without credential monitoring.",
-      "source_name": "infostealers.com (HudsonRock) \u00b7 Hackread",
+      "source_name": "Infostealers.com (Hudson Rock)",
       "source_url": "https://www.infostealers.com/article/hellcat-ransomware-group-strikes-again-four-new-victims-breached-via-jira-credentials-from-infostealer-logs/",
       "analysis": {
         "monitoring_controls": [
@@ -119,7 +134,13 @@
           "Session token rotation and conditional access"
         ]
       },
-      "month": "Apr"
+      "month": "Apr",
+      "sources": [
+        {
+          "name": "Infostealers.com (Hudson Rock)",
+          "url": "https://www.infostealers.com/article/hellcat-ransomware-group-strikes-again-four-new-victims-breached-via-jira-credentials-from-infostealer-logs/"
+        }
+      ]
     },
     {
       "id": 17,
@@ -127,11 +148,11 @@
       "year": "2025",
       "severity": "high",
       "sector": "Technology / IT Services",
-      "type": "Ransomware (Akira) / Double extortion",
-      "records": "39 internal users + 4 third-party organisations identified on leak page",
-      "summary": "Intercomp Malta, a leading Maltese IT solutions provider supplying hardware, software and IT services across multiple sectors, was listed as a victim on the Akira ransomware group's dark web Tor leak site on 4-5 February 2025. The leak page identified 39 internal users and 4 connected third-party organisations. No employee data was publicly leaked, suggesting the breach may have been limited to external partner or client data. Akira \u2014 which has claimed over 1,400 victims since 2023 and at least $245M in ransoms \u2014 typically gains initial access via unpatched VPN services or compromised RDP credentials and uses double-extortion tactics. The incident received no Maltese press coverage and surfaced only through dark web leak-site monitoring.",
-      "malta_connection": "Intercomp Malta (intercomp.com.mt) is a Malta-domiciled IT solutions provider serving Maltese public and private sector clients. As an IT supplier, a breach carries supply-chain risk to its Maltese customer base. Detected via Akira's Tor leak site and breachsense.com \u2014 not via news media.",
-      "source_name": "breachsense.com \u00b7 RedPacket Security (Akira leak site)",
+      "type": "Ransomware claim (Akira)",
+      "records": "Not disclosed; leak size unknown",
+      "summary": "Intercomp Malta, an IT solutions provider, was listed by the Akira ransomware group on its leak site on 4 February 2025. The trackers that recorded the listing give no leak size, and Ransomware.live notes that such listings are claims by criminal groups that have not been verified.",
+      "malta_connection": "Intercomp Malta (intercomp.com.mt) is a Maltese IT hardware, software and services provider.",
+      "source_name": "Breachsense \u00b7 Ransomware.live",
       "source_url": "https://www.breachsense.com/breaches/intercomp-malta-data-breach/",
       "analysis": {
         "monitoring_controls": [
@@ -142,7 +163,17 @@
           "MFA on all remote access; RDP disabled or gated"
         ]
       },
-      "month": "Feb"
+      "month": "Feb",
+      "sources": [
+        {
+          "name": "Breachsense",
+          "url": "https://www.breachsense.com/breaches/intercomp-malta-data-breach/"
+        },
+        {
+          "name": "Ransomware.live",
+          "url": "https://www.ransomware.live/id/aW50ZXJjb21wLmNvbS5tdEBha2lyYQ"
+        }
+      ]
     },
     {
       "id": 1,
@@ -151,11 +182,11 @@
       "severity": "critical",
       "sector": "Government / Regulatory",
       "type": "Unauthorised system access",
-      "records": "Unknown \u2014 under investigation",
-      "summary": "On 17 March 2026 the MGA confirmed a breach of one of its internal systems. Lilith Wittmann of the Chaos Computer Club claimed responsibility via LinkedIn and X, warning any extradition attempt would trigger immediate release of her full iGaming data archive covering all 304 licensed operators. The MGA condemned the access but called the allegations unsubstantiated. Criminal investigation opened; Wittmann faces up to 10 years under Maltese law.",
-      "malta_connection": "MGA is Malta's primary gaming regulator; breach of its internal systems",
-      "source_name": "MaltaToday \u00b7 Newsbook \u00b7 AGB Brief",
-      "source_url": "https://www.maltatoday.com.mt/news/national/140462/hacker_claims_responsibility_for_gaming_authority_data_breach_",
+      "records": "Data accessed; the MGA has not disclosed what was taken",
+      "summary": "On 17 March 2026 the Malta Gaming Authority (MGA) said it had identified a breach within one of its systems. On 20 March, German security researcher Lilith Wittmann claimed responsibility and said the data had been shared with media partners and authorities. She warned that legal action by the Maltese authorities would lead to the release of a larger archive of iGaming data. The MGA condemned the access and called the allegations made against it unsubstantiated.",
+      "malta_connection": "The MGA is Malta's gaming regulator.",
+      "source_name": "iGaming Business \u00b7 MaltaToday \u00b7 Newsbook",
+      "source_url": "https://igamingbusiness.com/tech-innovation/cybersecurity/german-security-researcher-breaches-mga-claims-organised-crime/",
       "analysis": {
         "monitoring_controls": [
           "SIEM with UEBA",
@@ -165,7 +196,21 @@
           "Immutable audit logs on all data access"
         ]
       },
-      "month": "Mar"
+      "month": "Mar",
+      "sources": [
+        {
+          "name": "iGaming Business",
+          "url": "https://igamingbusiness.com/tech-innovation/cybersecurity/german-security-researcher-breaches-mga-claims-organised-crime/"
+        },
+        {
+          "name": "MaltaToday",
+          "url": "https://www.maltatoday.com.mt/news/national/140462/hacker_claims_responsibility_for_gaming_authority_data_breach_"
+        },
+        {
+          "name": "Newsbook",
+          "url": "https://newsbook.com.mt/en/german-hacker-claims-responsibility-for-mga-breach-and-vows-further-disclosures/"
+        }
+      ]
     },
     {
       "id": 2,
@@ -174,9 +219,9 @@
       "severity": "high",
       "sector": "Technology / iGaming",
       "type": "Third-party platform breach",
-      "records": "PII + KYC + financials; majority of Shuffle Casino users",
-      "summary": "Malta-headquartered iGaming CRM provider Fast Track was breached in October 2025, exposing player KYC documents including passports and driver's licences. Shuffle Casino was the only publicly named victim. The breach occurred despite Fast Track holding a SOC 2 Type 2 certification renewed in June 2025.",
-      "malta_connection": "Fast Track is headquartered in Malta and holds an MGA licence",
+      "records": "Personal, transaction and identity document data; most Shuffle users affected",
+      "summary": "Malta-based iGaming CRM provider Fast Track detected a breach in early October 2025 that affected two of its clients. Only Shuffle Casino has been named. Shuffle's founder said most of its users were affected. Exposed data included contact details, transaction histories and identity documents such as passports and driver's licences. Fast Track had renewed its SOC 2 Type 2 accreditation in June 2025.",
+      "malta_connection": "Fast Track is a Malta-based company.",
       "source_name": "Brave New Coin \u00b7 Breached.company",
       "source_url": "https://bravenewcoin.com/insights/shuffle-data-breach-major-crypto-casino-hit-by-third-party-crm-attack",
       "analysis": {
@@ -188,7 +233,17 @@
           "Continuous compliance monitoring (SOC 2 + ISO 27001)"
         ]
       },
-      "month": "Oct"
+      "month": "Oct",
+      "sources": [
+        {
+          "name": "Brave New Coin",
+          "url": "https://bravenewcoin.com/insights/shuffle-data-breach-major-crypto-casino-hit-by-third-party-crm-attack"
+        },
+        {
+          "name": "Breached.company",
+          "url": "https://breached.company/major-data-breach-hits-online-casinos-through-third-party-crm-provider-fast-track/"
+        }
+      ]
     },
     {
       "id": 3,
@@ -197,10 +252,10 @@
       "severity": "high",
       "sector": "Technology / iGaming",
       "type": "Unauthenticated API exposure",
-      "records": "~800,000 players; 70,000+ identity documents",
-      "summary": "Malta-based gaming provider The Mill Adventure had a critically vulnerable unauthenticated GraphQL API. Researcher Lilith Wittmann disclosed the flaw on 14 March 2025. Exposed: player IDs, names, IBANs, login records and 70,000+ identity documents. Germany's GGL issued a public reprimand against Malta-based subsidiaries.",
-      "malta_connection": "The Mill Adventure is Malta-based; GGL reprimand issued against Malta entities",
-      "source_name": "SIGMA World \u00b7 iGaming Business \u00b7 NEXT.io",
+      "records": "Over 800,000 players and 70,000 identity documents, according to the researcher",
+      "summary": "In March 2025, security researcher Lilith Wittmann reported that a GraphQL interface run by Malta-based platform provider The Mill Adventure let anyone access player data from Merkur's German casino sites. She put the exposure at over 800,000 people, with banking details, betting history and more than 70,000 identity documents. The company said the flaw was fixed by 17 March. The German regulator (GGL) placed The Mill Adventure, Cashpoint Malta and Solis Ortus Service on its public warnings list.",
+      "malta_connection": "The Mill Adventure is a Malta-based gaming platform provider.",
+      "source_name": "SiGMA World \u00b7 iGaming Business",
       "source_url": "https://sigma.world/news/data-leak-of-800000-players-in-germany/",
       "analysis": {
         "monitoring_controls": [
@@ -211,7 +266,17 @@
           "OWASP API Security Top 10 compliance scanning"
         ]
       },
-      "month": "Mar"
+      "month": "Mar",
+      "sources": [
+        {
+          "name": "SiGMA World",
+          "url": "https://sigma.world/news/data-leak-of-800000-players-in-germany/"
+        },
+        {
+          "name": "iGaming Business",
+          "url": "https://igamingbusiness.com/tech-innovation/cybersecurity/merkur-player-data-breach-cyber-security-questions/"
+        }
+      ]
     },
     {
       "id": 4,
@@ -220,10 +285,10 @@
       "severity": "high",
       "sector": "Healthcare",
       "type": "Sophisticated cyberattack",
-      "records": "Potential patient data \u2014 under investigation",
-      "summary": "On 18 April 2025 Saint James Hospital Group confirmed a sophisticated cyberattack and immediately isolated all systems. A forensic investigation was launched into potential patient data exposure. IDPC and Malta Police formally notified \u2014 the first confirmed cyberattack on Maltese healthcare infrastructure.",
-      "malta_connection": "Saint James Hospital operates in Sliema and \u017bejtun; patients are Maltese residents",
-      "source_name": "MaltaToday \u00b7 Lovin Malta",
+      "records": "Not disclosed; under investigation when reported",
+      "summary": "Saint James Hospital Group said it was the target of a sophisticated cyberattack on 18 April 2025. It isolated its systems from external networks and began an investigation with outside cybersecurity experts. The group reported the incident to the police and to the relevant regulators. Medical appointments continued as normal.",
+      "malta_connection": "Saint James Hospital Group is a private healthcare provider in Malta.",
+      "source_name": "MaltaToday",
       "source_url": "https://www.maltatoday.com.mt/news/national/134670/saint_james_hospital_targeted_in_cyberattack_medical_appointments_proceeding_normally",
       "analysis": {
         "monitoring_controls": [
@@ -234,7 +299,13 @@
           "Anomalous authentication alerting"
         ]
       },
-      "month": "Apr"
+      "month": "Apr",
+      "sources": [
+        {
+          "name": "MaltaToday",
+          "url": "https://www.maltatoday.com.mt/news/national/134670/saint_james_hospital_targeted_in_cyberattack_medical_appointments_proceeding_normally"
+        }
+      ]
     },
     {
       "id": 5,
@@ -244,9 +315,9 @@
       "sector": "Government / Tax",
       "type": "Human error / procedural",
       "records": "~7,000 company records",
-      "summary": "The Malta Tax and Customs Administration accidentally emailed company names, tax IDs, registration numbers and contact details of ~7,000 Malta-registered businesses to unintended recipients. IDPC formally notified. Opposition demanded Finance Minister accountability.",
-      "malta_connection": "MTCA is a Maltese government authority; 7,000 Malta-registered companies' data exposed",
-      "source_name": "Newsbook \u00b7 MaltaToday",
+      "summary": "On 12 November 2025, the Malta Tax and Customs Administration (MTCA) accidentally attached a file of company details to outgoing emails. The file held company names, registration numbers, tax identification numbers, email addresses and phone numbers. Newsbook put the number of companies at about 7,000. The Information and Data Protection Commissioner was notified.",
+      "malta_connection": "The MTCA is Malta's tax and customs authority.",
+      "source_name": "Newsbook",
       "source_url": "https://newsbook.com.mt/en/data-breach-at-malta-tax-office-7000-companies-details-exposed/",
       "analysis": {
         "monitoring_controls": [
@@ -257,7 +328,13 @@
           "Outbound email audit logging"
         ]
       },
-      "month": "Nov"
+      "month": "Nov",
+      "sources": [
+        {
+          "name": "Newsbook",
+          "url": "https://newsbook.com.mt/en/data-breach-at-malta-tax-office-7000-companies-details-exposed/"
+        }
+      ]
     },
     {
       "id": 6,
@@ -266,11 +343,11 @@
       "severity": "high",
       "sector": "Telecoms / ISP",
       "type": "DDoS / extortion",
-      "records": "No data breach \u2014 national internet disruption",
-      "summary": "On 13 January 2021 Melita \u2014 covering ~49% of Maltese broadband \u2014 suffered a sophisticated DDoS extortion attack. Internet dropped island-wide from ~12:30pm. Mitigated within hours. No systems breached, no data compromised. Reported to police.",
-      "malta_connection": "Melita is Malta's largest ISP; ~49% of all Maltese broadband users affected",
-      "source_name": "Lovin Malta \u00b7 MaltaToday \u00b7 Malta Independent",
-      "source_url": "https://lovinmalta.com/news/cyber-criminals-aiming-to-extort-money-leads-to-melitas-internet-dropping-across-malta/",
+      "records": "No data breach reported; internet service disrupted",
+      "summary": "On 13 January 2021, internet provider Melita suffered a distributed denial-of-service (DDoS) attack that slowed or cut customers' connections during the afternoon. The company said the attackers aimed to extort money. It said no systems were breached and customer data was safe, and it reported the attack to the police. Services were returning to normal later that day.",
+      "malta_connection": "Melita is a Maltese internet and telecoms provider.",
+      "source_name": "The Malta Independent \u00b7 Lovin Malta",
+      "source_url": "https://www.independent.com.mt/articles/2021-01-13/local-news/Melita-internet-slows-as-company-faces-cyber-attack-6736230117",
       "analysis": {
         "monitoring_controls": [
           "Always-on DDoS scrubbing (Cloudflare/Akamai/Radware)",
@@ -280,19 +357,29 @@
           "Customer communication automated alerts"
         ]
       },
-      "month": "Jan"
+      "month": "Jan",
+      "sources": [
+        {
+          "name": "The Malta Independent",
+          "url": "https://www.independent.com.mt/articles/2021-01-13/local-news/Melita-internet-slows-as-company-faces-cyber-attack-6736230117"
+        },
+        {
+          "name": "Lovin Malta",
+          "url": "https://lovinmalta.com/news/cyber-criminals-aiming-to-extort-money-leads-to-melitas-internet-dropping-across-malta/"
+        }
+      ]
     },
     {
       "id": 7,
-      "title": "Evos Oil Terminal Birzebbuga \u2014 BlackCat Ransomware",
+      "title": "Evos Oil Terminal Bir\u017cebbu\u0121a \u2014 IT Disruption During European Cyberattacks",
       "year": "2022",
       "severity": "high",
       "sector": "Energy / Critical Infrastructure",
-      "type": "Ransomware (BlackCat/ALPHV)",
-      "records": "IT disruption; operational delays",
-      "summary": "The Evos oil storage terminal in Birzebbuga, Malta suffered IT disruptions in February 2022 as part of a coordinated ransomware wave hitting 17 European oil and fuel terminals. Evos confirmed 'disruption of IT services' causing 'delays in execution.' All operations continued safely. The BlackCat/ALPHV group simultaneously hit Oiltanking and Mabanaft (Germany) and SEA-Invest (Belgium).",
-      "malta_connection": "Evos operates Malta's Birzebbuga oil storage terminal \u2014 part of Malta's critical energy infrastructure",
-      "source_name": "MaltaToday \u00b7 The Stack \u00b7 ICS Strive",
+      "type": "Cyberattack / IT disruption (cause not confirmed)",
+      "records": "IT disruption; some delays",
+      "summary": "In early February 2022, Evos reported disruption to IT services at its terminals in Malta, Terneuzen and Ghent, which caused some delays. It came during a wave of cyberattacks that also hit Oiltanking in Germany and SEA-Invest in Belgium. Evos said it continued to operate at all its terminals and that the source of the disruption was being investigated. No link to a specific group was confirmed for Evos.",
+      "malta_connection": "Evos operates an oil storage terminal in Bir\u017cebbu\u0121a.",
+      "source_name": "MaltaToday \u00b7 Euronews / Reuters",
       "source_url": "https://www.maltatoday.com.mt/news/europe/114785/malta_oil_terminal_affected_by_cyberattack_on_european_facilities",
       "analysis": {
         "monitoring_controls": [
@@ -303,7 +390,17 @@
           "ENISA critical infrastructure framework compliance"
         ]
       },
-      "month": "Feb"
+      "month": "Feb",
+      "sources": [
+        {
+          "name": "MaltaToday",
+          "url": "https://www.maltatoday.com.mt/news/europe/114785/malta_oil_terminal_affected_by_cyberattack_on_european_facilities"
+        },
+        {
+          "name": "Euronews / Reuters",
+          "url": "https://www.euronews.com/2022/02/04/uk-europe-cyber-oil"
+        }
+      ]
     },
     {
       "id": 9,
@@ -313,8 +410,8 @@
       "sector": "Government / Transport",
       "type": "System breach",
       "records": "Servers + IP systems; 5 days downtime",
-      "summary": "Overnight 25\u201326 September 2020, Transport Malta's servers and intellectual property systems were compromised. Online services down for 5 days. Staff advised to monitor personal accounts. IDPC notified; magisterial inquiry opened. Investigation did not conclusively determine whether data was exfiltrated. Hack may have begun as early as November 2019.",
-      "malta_connection": "Transport Malta is a Maltese government authority; IDPC and magisterial inquiry involved",
+      "summary": "Transport Malta's servers and intellectual property systems were breached between 25 and 26 September 2020. Its systems were back up five days later. Staff were told to monitor their personal accounts and card transactions. The Information and Data Protection Commissioner was notified. Opposition MP Jason Azzopardi claimed the hack had probably begun in November 2019.",
+      "malta_connection": "Transport Malta is Malta's transport authority.",
       "source_name": "MaltaToday",
       "source_url": "https://www.maltatoday.com.mt/news/national/105329/tm_cyber_attack_employees_told_to_secure_personal_data",
       "analysis": {
@@ -326,7 +423,13 @@
           "Government-wide SIEM aggregation"
         ]
       },
-      "month": "Sep"
+      "month": "Sep",
+      "sources": [
+        {
+          "name": "MaltaToday",
+          "url": "https://www.maltatoday.com.mt/news/national/105329/tm_cyber_attack_employees_told_to_secure_personal_data"
+        }
+      ]
     },
     {
       "id": 10,
@@ -335,11 +438,11 @@
       "severity": "critical",
       "sector": "Technology / IT Services",
       "type": "Unlawful data collection & exposure",
-      "records": "330,000+ voters (98% of electorate)",
-      "summary": "In April 2020 a database on C-Planet servers exposed PII of 330,000+ Maltese voters including names, ID card numbers, dates of birth and political opinions. IDPC fined C-Planet \u20ac65,000 in January 2022 \u2014 at the time Malta's highest GDPR fine. Origin of the data remains disputed.",
-      "malta_connection": "330,000 Maltese citizens' data exposed; IDPC Malta issued the fine; Maltese court proceedings",
-      "source_name": "noyb \u00b7 The Shift News \u00b7 Daphne Foundation",
-      "source_url": "https://theshiftnews.com/2022/01/17/c-planet-fined-e65000-for-voter-data-breach/",
+      "records": "337,384 voters (98% of the electorate, according to noyb)",
+      "summary": "In spring 2020 it emerged that IT company C-Planet had left a database of 337,384 Maltese voters exposed online. It held names, addresses, ID card details, dates of birth, phone numbers and an indication of political leaning. In January 2022 the Information and Data Protection Commissioner fined the company \u20ac65,000. An appeals tribunal reduced the fine to \u20ac20,000 in October 2024.",
+      "malta_connection": "C-Planet is a Maltese company and the people affected were Maltese voters.",
+      "source_name": "noyb \u00b7 The Malta Independent \u00b7 Daphne Caruana Galizia Foundation",
+      "source_url": "https://noyb.eu/en/data-breach-malta-65000-eu-fine-c-planet",
       "analysis": {
         "monitoring_controls": [
           "External Attack Surface Management (ASM)",
@@ -349,7 +452,21 @@
           "GDPR Article 25 privacy-by-design review"
         ]
       },
-      "month": "Apr"
+      "month": "Apr",
+      "sources": [
+        {
+          "name": "noyb",
+          "url": "https://noyb.eu/en/data-breach-malta-65000-eu-fine-c-planet"
+        },
+        {
+          "name": "The Malta Independent",
+          "url": "https://www.independent.com.mt/articles/2022-01-17/local-news/Company-responsible-for-personal-data-breach-of-337-000-voters-fined-65-000-by-Data-Commissioner-6736239860"
+        },
+        {
+          "name": "Daphne Caruana Galizia Foundation",
+          "url": "https://www.daphne.foundation/en/2022/01/17/c-planet-idpc-decision"
+        }
+      ]
     },
     {
       "id": 11,
@@ -359,9 +476,9 @@
       "sector": "Political / Civil Society",
       "type": "Ransomware + dark web leak",
       "records": "21,000+ individuals' data",
-      "summary": "Cybercriminals hacked the Nationalist Party's servers, demanded \u20ac5,000 ransom and when PN refused to pay, dumped personal information of over 21,000 people on the dark web. PN believed the exposed data related to records from 2014 or earlier. Attack highlighted vulnerability of Maltese political organisations to ransomware.",
-      "malta_connection": "Nationalist Party is a Maltese political party; 21,000 Maltese citizens' data dumped publicly",
-      "source_name": "MaltaToday \u00b7 Times of Malta",
+      "summary": "Hackers broke into the Nationalist Party's computer system in 2021 and asked for \u20ac5,000 not to leak the data. The party refused to negotiate. In May 2021 the personal information of more than 21,000 people was dumped on the dark web. The party said it believed the data dated from 2014 or earlier.",
+      "malta_connection": "The Nationalist Party is one of Malta's two main political parties.",
+      "source_name": "MaltaToday",
       "source_url": "https://www.maltatoday.com.mt/news/national/109698/pn_data_hack_cyber_criminals_leak_details_of_over_21000_people",
       "analysis": {
         "monitoring_controls": [
@@ -371,7 +488,13 @@
           "Phishing-resistant MFA",
           "Dark web monitoring for leaked data"
         ]
-      }
+      },
+      "sources": [
+        {
+          "name": "MaltaToday",
+          "url": "https://www.maltatoday.com.mt/news/national/109698/pn_data_hack_cyber_criminals_leak_details_of_over_21000_people"
+        }
+      ]
     },
     {
       "id": 12,
@@ -380,10 +503,10 @@
       "severity": "medium",
       "sector": "Education",
       "type": "API vulnerability (ethical disclosure)",
-      "records": "Student PII at risk",
-      "summary": "Four UoM students found critical API flaws in FreeHour (Malta's most popular student app). Instead of recognition, they were arrested, strip-searched, and had 14 devices impounded for 28 months. Two reported PTSD. The case triggered national debate, Budapest Convention adoption, and a Presidential Pardon in July 2025.",
-      "malta_connection": "FreeHour serves Maltese university students; students are Maltese nationals; case led to Maltese national law reform",
-      "source_name": "Newsbook \u00b7 Wikipedia \u00b7 MaltaToday",
+      "records": "No misuse reported; student data was at risk",
+      "summary": "In October 2022, University of Malta computer science students found security flaws in the student app FreeHour and reported them to the company. They were arrested in November 2022, strip-searched and had equipment seized. In March 2025 three students and a lecturer, who had proofread their email, were charged. They pleaded not guilty and received a presidential pardon in July 2025.",
+      "malta_connection": "FreeHour is a Maltese student app.",
+      "source_name": "Newsbook \u00b7 The Malta Independent",
       "source_url": "https://newsbook.com.mt/en/ethical-hackers-charged-with-unauthorised-access-to-freehour-app/",
       "analysis": {
         "monitoring_controls": [
@@ -394,19 +517,29 @@
           "Responsible Disclosure Policy (VDP)"
         ]
       },
-      "month": "Oct"
+      "month": "Oct",
+      "sources": [
+        {
+          "name": "Newsbook",
+          "url": "https://newsbook.com.mt/en/ethical-hackers-charged-with-unauthorised-access-to-freehour-app/"
+        },
+        {
+          "name": "The Malta Independent",
+          "url": "https://www.independent.com.mt/articles/2025-07-01/local-news/Students-lecturer-accused-of-ethical-hacking-granted-presidential-pardon-6736271319"
+        }
+      ]
     },
     {
       "id": 13,
-      "title": "Bank of Valletta (BOV) \u2014 \u20ac13M Nation-State Cyber Heist",
+      "title": "Bank of Valletta (BOV) \u2014 \u20ac13M Cyber Theft",
       "year": "2019",
       "severity": "critical",
       "sector": "Financial Services",
-      "type": "APT / Nation-state (EmpireMonkey)",
-      "records": "\u20ac13M transferred; full bank shutdown",
-      "summary": "On 13 February 2019 the EmpireMonkey APT group transferred \u20ac13M from BOV via falsified international transactions to accounts in the US, UK, Czech Republic and Hong Kong. BOV shut down all operations within 30 minutes. \u20ac10.1M recovered; \u20ac2.9M located in Hong Kong. EmpireMonkey had previously targeted HSBC Malta in October 2018. Six UK arrests followed.",
-      "malta_connection": "Bank of Valletta is Malta's largest bank; full national banking shutdown; Malta Security Services confirmed the attack",
-      "source_name": "MaltaToday \u00b7 SecurityWeek",
+      "type": "Fraudulent transfers / Nation-state (alleged by US prosecutors)",
+      "records": "About \u20ac13M transferred, about \u20ac10M recovered; operations shut down",
+      "summary": "On 13 February 2019, eleven fraudulent payments totalling about \u20ac13 million were made from BOV to accounts in the UK, US, Czech Republic and Hong Kong. The bank shut down its systems within 30 minutes of noticing the discrepancies. By May 2019 it said it had recovered \u20ac10 million. Early reports named a group called EmpireMonkey. In February 2021 the US Justice Department charged three North Korean military intelligence hackers over a series of attacks that included the BOV theft.",
+      "malta_connection": "BOV is a Maltese bank. The attack was confirmed by the Malta Security Service.",
+      "source_name": "MaltaToday \u00b7 MaltaToday (2021) \u00b7 The Malta Independent",
       "source_url": "https://www.maltatoday.com.mt/news/national/92964/bank_of_valletta_shuts_down_operations_following_cyber_attack_",
       "analysis": {
         "monitoring_controls": [
@@ -417,7 +550,21 @@
           "Europol EC3 / Interpol IFCACC liaison"
         ]
       },
-      "month": "Feb"
+      "month": "Feb",
+      "sources": [
+        {
+          "name": "MaltaToday",
+          "url": "https://www.maltatoday.com.mt/news/national/92964/bank_of_valletta_shuts_down_operations_following_cyber_attack_"
+        },
+        {
+          "name": "MaltaToday (2021)",
+          "url": "https://www.maltatoday.com.mt/news/court_and_police/112001/bov_cyberheist_canadian_money_launderer_pleads_guilty"
+        },
+        {
+          "name": "The Malta Independent",
+          "url": "https://www.independent.com.mt/articles/2021-02-20/local-news/Three-North-Korean-hackers-charged-in-US-with-13m-BOV-heist-6736231205"
+        }
+      ]
     },
     {
       "id": 14,
@@ -426,11 +573,11 @@
       "severity": "high",
       "sector": "Government / Land Registry",
       "type": "Misconfigured web portal",
-      "records": "5,000+ users; 10GB including ID cards & passports",
-      "summary": "The Lands Authority's online portal was misconfigured, leaving 10GB+ of personal data including identity cards and passport copies of 5,000+ applicants publicly accessible and indexed by Google. Discovered by Times of Malta and The Shift News in November 2018. IDPC fined the Authority \u20ac5,000 in February 2019.",
-      "malta_connection": "Lands Authority is a Maltese government body; 5,000+ Maltese citizens' documents exposed; IDPC Malta issued the fine",
-      "source_name": "EDPB / IDPC \u00b7 The Shift News",
-      "source_url": "https://www.edpb.europa.eu/news/national-news/2019/idpc-lands-authority-personal-data-breach_en",
+      "records": "About 5,000 clients; identity documents and correspondence",
+      "summary": "In November 2018, a fault in the Lands Authority's website left clients' personal data open to anyone through a Google search. It included identity card details, emails and affidavits belonging to about 5,000 people. The breach was exposed by The Shift News and the Times of Malta. In February 2019 the Information and Data Protection Commissioner fined the authority \u20ac5,000.",
+      "malta_connection": "The Lands Authority is a Maltese public authority.",
+      "source_name": "MaltaToday \u00b7 The Shift News",
+      "source_url": "https://www.maltatoday.com.mt/news/national/93075/lands_authority_fined_5000_over_last_years_data_breach",
       "analysis": {
         "monitoring_controls": [
           "External Attack Surface Management (ASM) \u2014 pre-launch and continuous",
@@ -440,18 +587,28 @@
           "GDPR Article 25 Privacy by Design review"
         ]
       },
-      "month": "Nov"
+      "month": "Nov",
+      "sources": [
+        {
+          "name": "MaltaToday",
+          "url": "https://www.maltatoday.com.mt/news/national/93075/lands_authority_fined_5000_over_last_years_data_breach"
+        },
+        {
+          "name": "The Shift News",
+          "url": "https://theshiftnews.com/2020/04/04/data-protection-laws-violated-30-times-in-7-years-minimal-fines/"
+        }
+      ]
     },
     {
       "id": 18,
-      "title": "Adrian Delia (PN Leader) \u2014 Twitter Account Attack from Multiple European Locations",
+      "title": "Adrian Delia (PN Leader) \u2014 Attempted Twitter Account Hack",
       "year": "2019",
       "severity": "medium",
       "sector": "Political / Civil Society",
-      "type": "Account takeover attempt / Coordinated credential attack",
-      "records": "Twitter account credentials targeted; no confirmed compromise",
-      "summary": "On 17 January 2019 the Nationalist Party (PN) confirmed that Opposition Leader Adrian Delia's Twitter account had come under a coordinated cyber attack, with login attempts originating from multiple locations across Europe. The PN's social media team took immediate action to safeguard the affected profiles and no account takeover was ultimately confirmed. The party described the attack as 'coordinated and malicious' against Delia and the party, noting it occurred while he was publicly criticising the government's decisions on the transfer of public land to private entrepreneurs and the earlier privatisation of public hospitals to Vitals / Steward. This is the second known cyber-attack on the PN in this period; the party's IT infrastructure was later hit by a full ransomware attack in 2021 (see separate entry).",
-      "malta_connection": "Adrian Delia was Leader of the Nationalist Party and Leader of the Opposition in the Maltese Parliament (Sep 2017 \u2013 Oct 2020). Targeting the account of the country's constitutional Opposition Leader is a direct attack on Maltese democratic institutions and political speech.",
+      "type": "Attempted account takeover",
+      "records": "No confirmed account takeover",
+      "summary": "On 17 January 2019, the Nationalist Party said hackers had tried to access the Twitter account of its then leader, Adrian Delia, from different places around Europe. The party called the attack coordinated and malicious, and said the account had been safeguarded.",
+      "malta_connection": "Adrian Delia was Malta's Leader of the Opposition at the time.",
       "source_name": "The Malta Independent",
       "source_url": "https://www.independent.com.mt/articles/2019-01-17/local-news/Cyber-attack-on-Adrian-Delia-Twitter-account-from-several-places-around-Europe-6736202187",
       "analysis": {
@@ -463,195 +620,333 @@
           "Coordination channel with FCID for political-target incidents"
         ]
       },
-      "month": "Jan"
+      "month": "Jan",
+      "sources": [
+        {
+          "name": "The Malta Independent",
+          "url": "https://www.independent.com.mt/articles/2019-01-17/local-news/Cyber-attack-on-Adrian-Delia-Twitter-account-from-several-places-around-Europe-6736202187"
+        }
+      ]
     }
   ],
   "court_cases": [
     {
       "id": 1,
-      "title": "C-Planet IT Solutions \u2014 IDPC Fine \u20ac65,000 (Voter Data Breach)",
-      "year": "2022",
+      "title": "C-Planet IT Solutions \u2014 IDPC Fine for Voter Data Breach",
+      "year": "2022\u20132024",
       "court": "IDPC (Administrative)",
-      "outcome": "\u20ac65,000 fine \u2014 Malta's highest GDPR fine at the time",
-      "status": "Appealed",
-      "summary": "IDPC fined C-Planet \u20ac65,000 for unlawfully processing voter data of 330,000+ Maltese citizens. C-Planet appealed the decision. The origin of the voter database remains legally disputed with proceedings ongoing.",
-      "source_name": "noyb \u00b7 The Shift News",
-      "source_url": "https://theshiftnews.com/2022/01/17/c-planet-fined-e65000-for-voter-data-breach/",
-      "date": "January 2022"
+      "outcome": "\u20ac65,000 fine (January 2022), reduced to \u20ac20,000 on appeal (October 2024)",
+      "status": "Fine reduced on appeal",
+      "summary": "The Information and Data Protection Commissioner (IDPC) fined C-Planet \u20ac65,000 in January 2022 over the exposure of 337,384 voter records. In October 2024 the data protection appeals tribunal reduced the fine to \u20ac20,000. A separate collective action for damages, brought by the Daphne Caruana Galizia Foundation and Repubblika, was still in court in December 2025.",
+      "source_name": "noyb \u00b7 Daphne Caruana Galizia Foundation",
+      "source_url": "https://noyb.eu/en/data-breach-malta-65000-eu-fine-c-planet",
+      "date": "Jan 2022 \u2013 Oct 2024",
+      "sources": [
+        {
+          "name": "noyb",
+          "url": "https://noyb.eu/en/data-breach-malta-65000-eu-fine-c-planet"
+        },
+        {
+          "name": "Daphne Caruana Galizia Foundation",
+          "url": "https://www.daphne.foundation/en/2022/01/17/c-planet-idpc-decision"
+        },
+        {
+          "name": "Collective action update",
+          "url": "https://www.daphne.foundation/en/2025/12/18/labour-party-data-leak"
+        }
+      ]
     },
     {
       "id": 2,
-      "title": "Lands Authority \u2014 IDPC Fine \u20ac5,000 (Portal Data Exposure)",
+      "title": "Lands Authority \u2014 IDPC Fine \u20ac5,000 (Website Data Exposure)",
       "year": "2019",
       "court": "IDPC (Administrative)",
-      "outcome": "\u20ac5,000 fine \u2014 first major GDPR fine in Malta",
+      "outcome": "\u20ac5,000 fine",
       "status": "Concluded",
-      "summary": "IDPC fined the Lands Authority \u20ac5,000 for misconfiguring its online portal, exposing 5,000+ citizens' identity documents publicly on Google. The portal was temporarily suspended. First significant GDPR enforcement action in Malta.",
-      "source_name": "EDPB / IDPC",
-      "source_url": "https://www.edpb.europa.eu/news/national-news/2019/idpc-lands-authority-personal-data-breach_en",
-      "date": "February 2019"
+      "summary": "The IDPC fined the Lands Authority \u20ac5,000 in February 2019 for breaching Article 32 of the GDPR. Its investigation found that the authority's website lacked the technical and organisational safeguards needed to protect clients' data.",
+      "source_name": "MaltaToday \u00b7 The Shift News",
+      "source_url": "https://www.maltatoday.com.mt/news/national/93075/lands_authority_fined_5000_over_last_years_data_breach",
+      "date": "February 2019",
+      "sources": [
+        {
+          "name": "MaltaToday",
+          "url": "https://www.maltatoday.com.mt/news/national/93075/lands_authority_fined_5000_over_last_years_data_breach"
+        },
+        {
+          "name": "The Shift News",
+          "url": "https://theshiftnews.com/2020/04/04/data-protection-laws-violated-30-times-in-7-years-minimal-fines/"
+        }
+      ]
     },
     {
       "id": 3,
       "title": "FreeHour Ethical Hacking Case \u2014 Criminal Charges & Presidential Pardon",
-      "year": "2022\u20132025",
-      "court": "Criminal Court of Malta",
-      "outcome": "Presidential Pardon granted July 2025",
+      "year": "2025",
+      "court": "Magistrates' Court",
+      "outcome": "Presidential pardon, July 2025",
       "status": "Concluded (Pardoned)",
-      "summary": "Four UoM students and their lecturer were criminally charged after responsibly disclosing API vulnerabilities in FreeHour. Devices impounded for 28 months. Case led to Budapest Convention adoption and Presidential Pardon in July 2025. Triggered national law reform on ethical hacking protections.",
-      "source_name": "Newsbook \u00b7 Wikipedia",
-      "source_url": "https://newsbook.com.mt/en/ethical-hackers-charged-with-unauthorised-access-to-freehour-app/",
-      "date": "Nov 2022 \u2013 Jul 2025"
+      "summary": "Three University of Malta students and a lecturer were charged in March 2025 over security flaws they had reported in the FreeHour app in 2022. They pleaded not guilty. A presidential pardon was announced on 1 July 2025.",
+      "source_name": "The Malta Independent \u00b7 Newsbook",
+      "source_url": "https://www.independent.com.mt/articles/2025-07-01/local-news/Students-lecturer-accused-of-ethical-hacking-granted-presidential-pardon-6736271319",
+      "date": "Mar \u2013 Jul 2025",
+      "sources": [
+        {
+          "name": "The Malta Independent",
+          "url": "https://www.independent.com.mt/articles/2025-07-01/local-news/Students-lecturer-accused-of-ethical-hacking-granted-presidential-pardon-6736271319"
+        },
+        {
+          "name": "Newsbook",
+          "url": "https://newsbook.com.mt/en/ethical-hackers-charged-with-unauthorised-access-to-freehour-app/"
+        }
+      ]
     },
     {
       "id": 4,
       "title": "MFSA vs E&S Consultancy \u2014 Court of Appeal: MFSA Liable for Data Leak",
       "year": "2025",
       "court": "Malta Court of Appeal",
-      "outcome": "MFSA found liable; ordered to pay costs",
+      "outcome": "MFSA appeal dismissed; ordered to pay costs",
       "status": "Concluded",
-      "summary": "Malta's Court of Appeal confirmed the MFSA bore responsibility for leaking a confidential regulatory decision regarding E&S Consultancy Ltd to investigative website OffshoreAlert a full week before official notification. Forensic report established only the MFSA possessed the information at the time. MFSA ordered to shoulder costs.",
+      "summary": "In November 2025 the Court of Appeal reaffirmed that the Malta Financial Services Authority (MFSA) was responsible for the early disclosure of its decision on E&S Consultancy Ltd to the website OffshoreAlert. The court found it probable that the disclosure came from the regulator's offices, but did not find that it was deliberate. The MFSA was ordered to pay all legal costs.",
       "source_name": "MaltaToday",
       "source_url": "https://www.maltatoday.com.mt/news/court_and_police/138151/court_of_appeal_reaffirms_mfsa_liability_in_data_leak_case_orders_regulator_to_shoulder_costs",
-      "date": "November 2025"
+      "date": "November 2025",
+      "sources": [
+        {
+          "name": "MaltaToday",
+          "url": "https://www.maltatoday.com.mt/news/court_and_police/138151/court_of_appeal_reaffirms_mfsa_liability_in_data_leak_case_orders_regulator_to_shoulder_costs"
+        }
+      ]
     },
     {
       "id": 5,
-      "title": "Multi-Bank Phishing Suspect \u2014 Arrested & Denied Bail",
+      "title": "\u20ac1M Bank Impersonation Fraud \u2014 About 200 Alleged Victims",
       "year": "2026",
-      "court": "Malta Criminal Court",
-      "outcome": "Arrested February 2026; bail denied; trial pending",
+      "court": "Magistrates' Court",
+      "outcome": "Woman charged and held in custody; pleaded not guilty",
       "status": "Ongoing",
-      "summary": "A 25-year-old suspect was arrested in February 2026 in connection with a phishing scheme targeting BOV, APS, HSBC Malta and BNF Bank, defrauding 100+ victims. International involvement suspected; cryptocurrency money laundering detected via Revolut and Bitcoin. Bail was denied by the court.",
-      "source_name": "MaltaToday \u00b7 Newsbook",
+      "summary": "Police arrested a 25-year-old woman and an 82-year-old man on 2 February 2026 in an operation with Europol and the Irish and UK authorities. The woman is accused of posing as a bank to defraud about 200 people of around \u20ac1 million. She pleaded not guilty. Evidence was still being heard in June 2026.",
+      "source_name": "MaltaToday (charges) \u00b7 MaltaToday (arrests) \u00b7 AML Intelligence",
       "source_url": "https://www.maltatoday.com.mt/news/court_and_police/139843/fraudster_used_text_messages_fake_bank_apps_to_swindle_hundreds_of_victims_",
-      "date": "February 2026"
-    },
-    {
-      "id": 6,
-      "title": "\u20ac1M Fraud Case \u2014 Woman Arrested for Scamming 200 Victims",
-      "year": "2026",
-      "court": "Malta Criminal Court (FCID)",
-      "outcome": "Arrested February 2026; proceedings ongoing",
-      "status": "Ongoing",
-      "summary": "Malta Police and the FCID arrested a 25-year-old woman and an 82-year-old man in connection with a fraud investigation linked to losses of approximately \u20ac1 million affecting around 200 victims. Case referred to the criminal court for prosecution.",
-      "source_name": "AML Intelligence \u00b7 Malta Police",
-      "source_url": "https://www.amlintelligence.com/2026/02/news-malta-police-arrest-25-year-old-woman-suspected-of-scamming-200-people-out-of-e1m/",
-      "date": "February 2026"
+      "date": "February 2026",
+      "sources": [
+        {
+          "name": "MaltaToday (charges)",
+          "url": "https://www.maltatoday.com.mt/news/court_and_police/139843/fraudster_used_text_messages_fake_bank_apps_to_swindle_hundreds_of_victims_"
+        },
+        {
+          "name": "MaltaToday (arrests)",
+          "url": "https://www.maltatoday.com.mt/news/court_and_police/139558/maltese_duo_arrested_over_online_scam_targeting_200_victims"
+        },
+        {
+          "name": "AML Intelligence",
+          "url": "https://www.amlintelligence.com/2026/02/news-malta-police-arrest-25-year-old-woman-suspected-of-scamming-200-people-out-of-e1m/"
+        },
+        {
+          "name": "The Malta Independent (June 2026)",
+          "url": "https://www.independent.com.mt/articles/2026-06-04/local-news/I-lost-all-the-money-I-saved-in-20-years-More-victims-testify-in-cryptocurrency-fraud-case-6736290240"
+        }
+      ]
     },
     {
       "id": 7,
-      "title": "BOV Cyber Heist \u2014 Six UK Arrests (EmpireMonkey APT)",
-      "year": "2019\u20132021",
-      "court": "UK Crown Court / International cooperation",
-      "outcome": "Six individuals arrested in the UK",
-      "status": "Concluded",
-      "summary": "Six individuals were arrested in the UK in connection with the EmpireMonkey APT group responsible for the BOV \u20ac13M heist. The case involved international cooperation between Malta, the UK, US, Czech Republic and Hong Kong. \u20ac10.1M was recovered.",
-      "source_name": "SecurityWeek \u00b7 MaltaToday",
+      "title": "BOV Cyber Theft \u2014 UK Arrests and US Charges",
+      "year": "2020\u20132021",
+      "court": "UK National Crime Agency / US courts",
+      "outcome": "Six UK arrests; three North Koreans charged in the US; one money launderer jailed",
+      "status": "No trial of the accused hackers reported",
+      "summary": "In January 2020 the UK's National Crime Agency arrested six people suspected of laundering money from the 2019 BOV theft. In February 2021 the US Justice Department charged three North Korean hackers over attacks that included BOV. In September 2021 a dual Canadian and US citizen was reported sentenced to over 11 years in a US prison for money laundering linked to the theft.",
+      "source_name": "SecurityWeek \u00b7 OCCRP \u00b7 The Malta Independent \u00b7 MaltaToday (2021)",
       "source_url": "https://www.securityweek.com/six-arrested-uk-over-malta-bank-cyber-heist/",
-      "date": "2019\u20132021"
+      "date": "Jan 2020 \u2013 Sep 2021",
+      "sources": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/six-arrested-uk-over-malta-bank-cyber-heist/"
+        },
+        {
+          "name": "OCCRP",
+          "url": "https://www.occrp.org/en/daily/11544-uk-arrests-cyber-thieves-who-stole-millions-from-maltese-bank"
+        },
+        {
+          "name": "The Malta Independent",
+          "url": "https://www.independent.com.mt/articles/2021-02-20/local-news/Three-North-Korean-hackers-charged-in-US-with-13m-BOV-heist-6736231205"
+        },
+        {
+          "name": "MaltaToday (2021)",
+          "url": "https://www.maltatoday.com.mt/news/court_and_police/112001/bov_cyberheist_canadian_money_launderer_pleads_guilty"
+        }
+      ]
     }
   ],
   "live_news": [
     {
-      "title": "NEW \u2014 IDPC Rules Workplace Canteen CCTV Violated GDPR (April 2026)",
-      "source": "IDPC Malta \u00b7 GovPing",
+      "title": "IDPC Finds Workplace Canteen CCTV Broke GDPR",
+      "source": "IDPC decision CDP_COMP_579_2025 \u00b7 IDPC decisions list",
       "date": "April 2026",
-      "url": "https://idpc.org.mt/decisions/",
-      "summary": "Malta's IDPC issued a decision finding that an employer's CCTV cameras in a workplace canteen violated GDPR Articles 5 and 6. The controller claimed legitimate interest under Article 6(1)(f) to address documented misconduct including altercations and harassment. The Commissioner rejected this, ruling that continuous monitoring of employees during rest periods was excessive and not the least intrusive means available. This is a significant enforcement signal for all Maltese employers operating workplace surveillance.",
+      "url": "https://idpc.org.mt/wp-content/uploads/2026/04/CDP_COMP_579_2025-REDACTED.pdf",
+      "summary": "Malta's data protection commissioner found that an employer could not rely on legitimate interest (GDPR Article 6(1)(f)) to justify CCTV in a workplace canteen. The decision found breaches of Articles 5(2) and 6(1).",
       "severity": "medium",
       "sector": "Data Protection (IDPC)",
-      "malta_connection": "IDPC is Malta's data protection authority; affects all Malta-based employers operating workplace CCTV"
+      "malta_connection": "The IDPC is Malta's data protection authority.",
+      "sources": [
+        {
+          "name": "IDPC decision CDP_COMP_579_2025",
+          "url": "https://idpc.org.mt/wp-content/uploads/2026/04/CDP_COMP_579_2025-REDACTED.pdf"
+        },
+        {
+          "name": "IDPC decisions list",
+          "url": "https://idpc.org.mt/decisions/"
+        }
+      ]
     },
     {
-      "title": "NEW \u2014 IDPC Finds Apartment Block CCTV GDPR Violation (March 2026)",
-      "source": "IDPC Malta (Decision CDP_COMP_245_2025) \u00b7 GovPing",
-      "date": "March 2026",
-      "url": "https://idpc.org.mt/decisions/",
-      "summary": "Malta's IDPC ruled on a complaint filed in May 2025 regarding three CCTV cameras installed in a residential apartment block in Malta. The investigation found the controller failed to provide image grabs, brand information, or evidence of condominium-wide authorisation. The Commissioner recognised legitimate interest in property security but emphasised cameras must not capture third-party properties and require documented lawful basis under Article 6(1) GDPR. The decision establishes binding precedent for residential CCTV across Malta.",
+      "title": "IDPC Rules Against CCTV Filming Beyond Private Property",
+      "source": "IDPC decision CDP_COMP_245_2025 \u00b7 IDPC decisions list",
+      "date": "April 2026",
+      "url": "https://idpc.org.mt/wp-content/uploads/2026/04/CDP_COMP_245_2025.pdf",
+      "summary": "Malta's data protection commissioner found a breach of GDPR Article 6(1) over CCTV that captured public spaces or other people's property, and issued a corrective order under Article 58(2)(f).",
       "severity": "medium",
       "sector": "Data Protection (IDPC)",
-      "malta_connection": "IDPC is Malta's data protection authority; complaint by a Maltese resident; ruling affects residential CCTV across Malta"
+      "malta_connection": "The IDPC is Malta's data protection authority.",
+      "sources": [
+        {
+          "name": "IDPC decision CDP_COMP_245_2025",
+          "url": "https://idpc.org.mt/wp-content/uploads/2026/04/CDP_COMP_245_2025.pdf"
+        },
+        {
+          "name": "IDPC decisions list",
+          "url": "https://idpc.org.mt/decisions/"
+        }
+      ]
     },
     {
-      "title": "NEW \u2014 IDPC Commissioner Dr Reno Borg Sworn In (22 April 2026)",
-      "source": "IDPC Official (idpc.org.mt)",
+      "title": "Dr Reno Borg Sworn In as Data Protection Commissioner",
+      "source": "IDPC",
       "date": "April 2026",
-      "url": "https://idpc.org.mt/",
-      "summary": "Dr Reno Borg took the oath of office as Malta's new Information and Data Protection Commissioner on 22 April 2026, commencing a new five-year term under the Data Protection Act (Cap. 586). He succeeds Mr Ian Deguara whose mandate ended on 23 April. During Deguara's tenure, 544 personal data breach notifications were filed with the IDPC from GDPR implementation in May 2018 through October 2023.",
+      "url": "https://idpc.org.mt/idpc-publications/new-information-and-data-protection-commissioner-takes-oath-of-office/",
+      "summary": "Dr Reno Borg took the oath of office as Malta's Information and Data Protection Commissioner on 22 April 2026. His five-year term began on 24 April. He succeeds Ian Deguara.",
       "severity": "low",
       "sector": "Data Protection (IDPC)",
-      "malta_connection": "Direct change in leadership of Malta's data protection authority; affects all Malta-based data controllers"
+      "malta_connection": "The IDPC is Malta's data protection authority.",
+      "sources": [
+        {
+          "name": "IDPC",
+          "url": "https://idpc.org.mt/idpc-publications/new-information-and-data-protection-commissioner-takes-oath-of-office/"
+        }
+      ]
     },
     {
-      "title": "Malta 2026 General Election \u2014 AI-Generated Satirical Content Floods Social Media",
-      "source": "Wikipedia \u00b7 Newsbook \u00b7 MaltaToday",
+      "title": "Malta 2026 General Election \u2014 AI-Generated Satire Floods Social Media",
+      "source": "Wikipedia",
       "date": "April\u2013May 2026",
       "url": "https://en.wikipedia.org/wiki/2026_Maltese_general_election",
-      "summary": "Malta's 30 May 2026 snap general election has been described as the first Maltese election in the age of AI. Within hours of the election announcement, AI-generated satirical photos and humorous edited videos mocking both Labour and Nationalist Party leaders flooded social media \u2014 most were political jokes rather than coordinated disinformation. Separately, and unrelatedly, scammers have used AI-generated deepfake videos of PM Robert Abela in phishing and fraud campaigns targeting Maltese citizens, for which the Malta Police issued a formal warning.",
+      "summary": "AI-edited photos and videos, many of them satire aimed at the two main parties, flooded social media after Malta's election was called. The vote on 30 May 2026 has been described as the country's first in the age of AI.",
       "severity": "medium",
       "sector": "Political / Electoral Security",
-      "malta_connection": "Malta's 30 May 2026 general election context; AI-generated satirical content circulated widely; separate deepfake fraud campaign targeting Maltese citizens using PM's likeness"
+      "malta_connection": "Malta's general election of 30 May 2026.",
+      "sources": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2026_Maltese_general_election"
+        }
+      ]
     },
     {
-      "title": "Malta Police Warn of AI-Powered Spoofed Calls Impersonating Officers",
-      "source": "Newsbook \u00b7 Malta Police Force",
-      "date": "May 2026",
+      "title": "Malta Police Warn of Spoofed Calls Impersonating Officers",
+      "source": "Newsbook",
+      "date": "April 2026",
       "url": "https://newsbook.com.mt/en/police-warn-of-spoofed-calls-as-scammers-impersonate-officers/",
-      "summary": "The Malta Police Force issued an urgent public warning about a surge in fraudulent calls using spoofed Maltese mobile numbers and AI-generated voice cloning to impersonate police officers. Scammers also circulated deepfake videos of PM Robert Abela to add credibility. Superintendent Jonathan Ransley warned everyone is a potential target as scams become increasingly sophisticated.",
+      "summary": "In April 2026 the Malta Police Force warned of a surge in calls from scammers posing as police officers and using spoofed local mobile numbers. Callers ask for personal details, such as an email address, to arrange a fictitious appointment. Newsbook's report added that scammers increasingly use AI and deepfake videos, including one featuring Prime Minister Robert Abela.",
       "severity": "high",
       "sector": "Public / Law Enforcement (Malta Police)",
-      "malta_connection": "Malta Police Force issued the warning; Maltese citizens targeted; deepfake of Maltese PM used as social engineering lure"
+      "malta_connection": "The warning was issued by the Malta Police Force.",
+      "sources": [
+        {
+          "name": "Newsbook",
+          "url": "https://newsbook.com.mt/en/police-warn-of-spoofed-calls-as-scammers-impersonate-officers/"
+        }
+      ]
     },
     {
-      "title": "MGA Breach: Wittmann Warns Extradition Would Trigger Full iGaming Archive Release",
-      "source": "MaltaToday \u00b7 Newsbook \u00b7 AGB Brief",
+      "title": "MGA Breach: Researcher Threatens to Release Wider iGaming Archive",
+      "source": "MaltaToday \u00b7 Newsbook",
       "date": "March 2026",
-      "url": "https://newsbook.com.mt/en/german-hacker-claims-responsibility-for-mga-breach-and-vows-further-disclosures/",
-      "summary": "Lilith Wittmann of the Chaos Computer Club claimed responsibility for the MGA breach via X, stating data had been shared with media and authorities and threatening to expose alleged 'organised crime enablement schemes'. She warned any extradition attempt would trigger immediate release of her full iGaming data archive. The MGA confirmed its systems were accessed by someone who 'presented' as a security researcher. A criminal investigation has been opened in Malta.",
+      "url": "https://www.maltatoday.com.mt/news/national/140462/hacker_claims_responsibility_for_gaming_authority_data_breach_",
+      "summary": "Security researcher Lilith Wittmann claimed responsibility for the MGA breach on X on 20 March 2026 and said the data had been shared with media partners and authorities. She said legal action by the Maltese authorities would trigger the release of a larger iGaming archive. The MGA had said its systems were accessed by someone who presented as a security researcher.",
       "severity": "critical",
       "sector": "iGaming / Regulatory (MGA)",
-      "malta_connection": "MGA is Malta's primary gaming regulator; Maltese criminal investigation opened; data shared with Maltese authorities"
+      "malta_connection": "The MGA is Malta's gaming regulator.",
+      "sources": [
+        {
+          "name": "MaltaToday",
+          "url": "https://www.maltatoday.com.mt/news/national/140462/hacker_claims_responsibility_for_gaming_authority_data_breach_"
+        },
+        {
+          "name": "Newsbook",
+          "url": "https://newsbook.com.mt/en/german-hacker-claims-responsibility-for-mga-breach-and-vows-further-disclosures/"
+        }
+      ]
     },
     {
-      "title": "MFSA Issues 'Heightened Cyber Threat' Circular to All Supervised Financial Entities",
-      "source": "MFSA Official (mfsa.mt)",
+      "title": "MFSA Issues 'Heightened Cyber Threat' Circular",
+      "source": "MFSA",
       "date": "March 2026",
       "url": "https://www.mfsa.mt/publication/impact-of-conflict-on-maltas-cyber-threat-landscape/",
-      "summary": "The MFSA issued a circular titled 'Exercising Caution in Times of Heightened Cyber Threat' on 5 March 2026, warning all MFSA-supervised entities of an elevated cyber risk environment linked to global conflicts. Entities urged to conduct situational awareness assessments and revisit ICT risk management procedures under DORA.",
+      "summary": "On 5 March 2026 the Malta Financial Services Authority (MFSA) published a circular titled 'Exercising Caution in Times of Heightened Cyber Threat'.",
       "severity": "high",
       "sector": "Financial Services (MFSA)",
-      "malta_connection": "MFSA is Malta's financial regulator; circular addressed to all Malta-licensed financial entities"
+      "malta_connection": "The MFSA is Malta's financial services regulator.",
+      "sources": [
+        {
+          "name": "MFSA",
+          "url": "https://www.mfsa.mt/publication/impact-of-conflict-on-maltas-cyber-threat-landscape/"
+        }
+      ]
     },
     {
       "title": "BOV Fraud Losses Nearly Doubled \u2014 \u20ac5.4M in 8 Months of 2025; 'Spot the Scam' Tool Launched",
-      "source": "Newsbook \u00b7 Malta Chamber \u00b7 BOV Official",
+      "source": "Newsbook \u00b7 Malta Chamber",
       "date": "October 2025 \u2013 April 2026",
       "url": "https://newsbook.com.mt/en/bov-malta-chamber-sound-alarm-on-soaring-business-fraud-losses/",
-      "summary": "BOV revealed fraud losses nearly doubled from \u20ac2.9M in 2024 to \u20ac5.4M in the first eight months of 2025. The FCID simultaneously probed \u20ac13M in total scam losses in H1 2025. BOV launched a free 'Spot the Scam Self-Assessment' tool in April 2026. 28.7% of Maltese enterprises reported a cyber incident in 2023 \u2014 above the EU average (Eurostat).",
+      "summary": "BOV's recorded fraud losses rose from \u20ac2.9 million in 2024 to \u20ac5.4 million in the first eight months of 2025. Police were looking into \u20ac13 million worth of scams reported in the first half of 2025. In April 2026 BOV launched a free online 'Spot the Scam' self-assessment tool.",
       "severity": "high",
       "sector": "Financial Services (BOV)",
-      "malta_connection": "BOV is Malta's largest bank; fraud losses involve Maltese customers; FCID is Malta's financial crime police unit"
+      "malta_connection": "BOV is a Maltese bank.",
+      "sources": [
+        {
+          "name": "Newsbook",
+          "url": "https://newsbook.com.mt/en/bov-malta-chamber-sound-alarm-on-soaring-business-fraud-losses/"
+        },
+        {
+          "name": "Malta Chamber",
+          "url": "https://maltachamber.org.mt/bov-launches-spotthescam-mt-self-assessment-tool/"
+        }
+      ]
     },
     {
-      "title": "Multi-Bank Phishing: 100+ Victims Across BOV, APS, HSBC and BNF \u2014 Suspect Denied Bail",
-      "source": "MaltaToday \u00b7 Newsbook",
-      "date": "2024\u20132026",
-      "url": "https://www.maltatoday.com.mt/news/court_and_police/139843/fraudster_used_text_messages_fake_bank_apps_to_swindle_hundreds_of_victims_",
-      "summary": "A phishing operation using fake bank apps and SMS links defrauded 100+ victims across four Maltese banks. A 25-year-old suspect was arrested in February 2026 and denied bail, with international involvement and cryptocurrency money laundering detected.",
-      "severity": "high",
-      "sector": "Financial Services (BOV / APS / HSBC / BNF)",
-      "malta_connection": "Four Malta-licensed banks targeted; victims are Maltese bank customers; suspect arrested by Malta Police"
-    },
-    {
-      "title": "\u20ac1M Fraud \u2014 Malta Police Arrest Two Suspects Affecting 200 Victims",
-      "source": "AML Intelligence \u00b7 Malta Police / FCID",
+      "title": "Woman Charged Over \u20ac1M Bank Impersonation Fraud",
+      "source": "MaltaToday (charges) \u00b7 MaltaToday (arrests) \u00b7 AML Intelligence",
       "date": "February 2026",
-      "url": "https://www.amlintelligence.com/2026/02/news-malta-police-arrest-25-year-old-woman-suspected-of-scamming-200-people-out-of-e1m/",
-      "summary": "Malta Police and the FCID arrested a 25-year-old woman and an 82-year-old man in connection with \u20ac1M fraud losses affecting 200 victims. Case referred to criminal court. Part of the broader pattern of 3,700+ FCID investigations between 2022 and 2025.",
+      "url": "https://www.maltatoday.com.mt/news/court_and_police/139843/fraudster_used_text_messages_fake_bank_apps_to_swindle_hundreds_of_victims_",
+      "summary": "A 25-year-old woman was charged in February 2026 with defrauding about 200 people of around \u20ac1 million by posing as a bank. She pleaded not guilty. Police linked the case to a network in Ireland and the UK.",
       "severity": "high",
-      "sector": "Financial Crime (FCID / Malta Police)",
-      "malta_connection": "Suspects arrested by Malta Police; all victims are Maltese residents; FCID led the investigation"
+      "sector": "Financial Crime (Malta Police)",
+      "malta_connection": "The accused was charged in Malta and the alleged victims are Maltese.",
+      "sources": [
+        {
+          "name": "MaltaToday (charges)",
+          "url": "https://www.maltatoday.com.mt/news/court_and_police/139843/fraudster_used_text_messages_fake_bank_apps_to_swindle_hundreds_of_victims_"
+        },
+        {
+          "name": "MaltaToday (arrests)",
+          "url": "https://www.maltatoday.com.mt/news/court_and_police/139558/maltese_duo_arrested_over_online_scam_targeting_200_victims"
+        },
+        {
+          "name": "AML Intelligence",
+          "url": "https://www.amlintelligence.com/2026/02/news-malta-police-arrest-25-year-old-woman-suspected-of-scamming-200-people-out-of-e1m/"
+        }
+      ]
     }
   ],
   "sources_searched": [
@@ -767,77 +1062,52 @@
     "ieeexplore.ieee.org",
     "link.springer.com"
   ],
-  "last_sweep_note": "Full A-I + Nimble sweep executed 29 December 2026. MAJOR DISCOVERY: Coordinated week-long cyber threat campaign targeting Malta's banking sector (23-29 Dec 2026): (1) BOV CONFIRMED CUSTOMER DATA BREACH \u2014 online and mobile banking suspended since 28 Dec, CBM stepped in to assist payment processing, branches extended hours, salary/pension payments prioritised; (2) APS Bank precautionary myAPS suspensions on 23-24 Dec and 28 Dec (geo-blocked from outside Malta); (3) FimBank digital service disruptions. HSBC Malta and BNF Bank unaffected. Context: ECB issued AI-cyberattack warning 22 Dec; Italy warned of AI hacking Christmas risk; Portugal's CGD was hit days earlier. Also noted (Oct 2026): MITA confirmed NO government data breach from PHP security flaws. Previously-tracked Tax-MT/Play (Jul 2026) remains the most recent prior incident.",
-  "key_statistics": [
-    {
-      "id": "idpc-breach-notifications-2018-2023",
-      "value": 544,
-      "label_short": "IDPC Breach Notifications",
-      "label_range": "May 2018 \u2013 Oct 2023",
-      "description": "Personal data breach notifications filed with the Malta Information and Data Protection Commissioner (IDPC) from GDPR entering into force on 25 May 2018 through 10 October 2023. 49 of these were reported between 28 January 2023 and 10 October 2023.",
-      "source_name": "Linklaters \u2014 Data Protected: Malta (citing IDPC statements)",
-      "source_url": "https://www.linklaters.com/en/insights/data-protected/data-protected---malta",
-      "as_of_date": "10 October 2023"
-    }
-  ],
+  "key_statistics": [],
   "threat_landscape": [
     {
       "id": "tl-001",
-      "title": "AI Voice Cloning & Spoofed Call Fraud Surge",
-      "category": "Vishing / Deepfake Impersonation",
-      "first_reported": "May 2026",
-      "status": "Ongoing",
+      "title": "Spoofed Calls Impersonating Police Officers",
+      "category": "Phone scams / Impersonation",
+      "first_reported": "April 2026",
+      "status": "Warning issued April 2026",
       "severity": "high",
       "reporting_body": "Malta Police Force",
-      "summary": "The Malta Police Force issued an urgent public warning in May 2026 about a significant surge in fraudulent calls using spoofed Maltese mobile numbers combined with AI voice cloning to impersonate police officers. Callers use the fake police identity to extract personal details under the guise of scheduling a fictitious appointment. The scams are also leveraging AI-generated deepfake videos of PM Robert Abela to add perceived legitimacy. Superintendent Jonathan Ransley stated the attacks are increasingly sophisticated and that 'everyone is a potential victim.'",
-      "malta_connection": "Malta Police Force issued the formal warning; Maltese citizens and residents are the targets; deepfake of Maltese PM used as lure; reported to Maltese authorities",
-      "source_name": "Newsbook \u00b7 Malta Police Force",
+      "summary": "In April 2026 the Malta Police Force warned of a surge in calls from scammers posing as police officers and using spoofed local mobile numbers. Callers ask for personal details, such as an email address, to arrange a fictitious appointment. Newsbook's report added that scammers increasingly use AI and deepfake videos, including one featuring Prime Minister Robert Abela.",
+      "malta_connection": "The warning was issued by the Malta Police Force.",
+      "source_name": "Newsbook",
       "source_url": "https://newsbook.com.mt/en/police-warn-of-spoofed-calls-as-scammers-impersonate-officers/",
-      "guidance": {
-        "prevention": "Telecommunications providers in Malta should implement STIR/SHAKEN call authentication to prevent caller ID spoofing. The public should be informed that police will never request personal details over an unsolicited phone call. MCA (Malta Communications Authority) should mandate call authentication standards for Maltese operators. Two-factor verification for any request involving personal data should be promoted as standard practice.",
-        "detection": "Victims can verify calls by hanging up and calling the official police number directly (2122 4001). AI voice cloning detection is difficult in real-time for individuals, but telcos can implement network-level anomaly detection for bulk spoofed call campaigns. Reporting channels should be prominently advertised so incidents are centralised and patterns identified quickly.",
-        "improvement": "Malta should fast-track implementation of STIR/SHAKEN caller authentication standards as mandated under EU EECC (European Electronic Communications Code). A public-facing real-time scam reporting portal (similar to the UK's Action Fraud) would help the FCID identify campaign patterns faster. Regular public awareness campaigns via national media, particularly targeting elderly demographics most affected by vishing.",
-        "monitoring_controls": [
-          "STIR/SHAKEN caller ID authentication (MCA-mandated)",
-          "Telco-level bulk spoofed call detection",
-          "Centralised scam reporting portal (FCID)",
-          "Real-time AI voice cloning detection at network layer",
-          "Public awareness campaigns via TVM, Newsbook, MaltaToday"
-        ]
-      }
+      "sources": [
+        {
+          "name": "Newsbook",
+          "url": "https://newsbook.com.mt/en/police-warn-of-spoofed-calls-as-scammers-impersonate-officers/"
+        }
+      ]
     }
   ],
   "threat_reports": [
     {
       "id": "tr-001",
-      "title": "MSS Annual Threat Reports 2023\u20132024 \u2014 Public Sector & SME Attack Surge",
+      "title": "Malta Security Service Annual Reports 2023 and 2024",
       "reporting_body": "Malta Security Service (MSS)",
       "period_covered": "2023\u20132024",
-      "published": "2025 (tabled in Parliament)",
+      "published": "June 2025",
       "scope": "Public Sector & Maltese SMEs",
       "severity_signal": "high",
-      "summary": "MSS annual reports for 2023 and 2024, tabled in Parliament in 2025, confirmed a surge in cyberattacks coinciding with Malta's UN Security Council tenure and OSCE chairmanship. Incidents included phishing at public sector employees, ransomware on SMEs, and DDoS attacks. Mostly financially motivated; no direct link to diplomatic activity established.",
-      "malta_connection": "MSS is Malta's national security service; attacks targeted Maltese govt staff and Malta-based SMEs",
-      "source_name": "MaltaToday (MSS Annual Reports)",
+      "summary": "The Malta Security Service (MSS) reports for 2023 and 2024, tabled in Parliament in June 2025, describe cyberattacks on public sector employees that coincided with Malta's UN Security Council membership and OSCE chairmanship.",
+      "malta_connection": "The MSS is Malta's national security service.",
+      "source_name": "MaltaToday",
       "source_url": "https://www.maltatoday.com.mt/news/national/135540/cyberattacks_rose_as_malta_assumed_top_posts_secret_service_report_shows",
       "key_findings": [
-        "Surge in cyberattacks against Maltese public sector and SMEs during 2023\u20132024",
-        "Timing coincided with Malta's UN Security Council tenure and OSCE chairmanship",
-        "Attack mix: phishing against public-sector employees, ransomware on SMEs, DDoS incidents",
-        "Motivation predominantly financial; no direct link to diplomatic activity established by MSS"
+        "Threats included phishing aimed at public sector staff, ransomware against small and medium-sized businesses, and DDoS attacks",
+        "Most attacks were financially motivated or meant to disrupt services",
+        "The MSS found no direct evidence linking Malta's diplomatic work to specific attacks"
       ],
-      "recommendations": {
-        "prevention": "Malta's elevated geopolitical profile during UN/OSCE tenures created a predictable attack opportunity window. Government departments should have received heightened security briefings and implemented temporary additional controls (increased MFA enforcement, phishing simulation campaigns, VPN mandates) ahead of these periods. SMEs in Malta's supply chain should have been given guidance on DDoS mitigation and ransomware preparedness.",
-        "detection": "Centralised government SIEM (managed by MITA) should aggregate logs from all ministries. Phishing simulation baselines would have established click-rate benchmarks to detect a campaign spike. DNS-layer protection (e.g. Cisco Umbrella) would have blocked C2 communications from ransomware infections.",
-        "improvement": "Establish a Maltese Government CERT with 24/7 monitoring capability. Implement a threat intelligence sharing platform between government departments and critical SMEs. Run mandatory cyber exercises ahead of high-profile international events. Extend MITA's security services to smaller government agencies.",
-        "monitoring_controls": [
-          "Centralised Government SIEM (MITA)",
-          "DNS-layer protection (Cisco Umbrella/Cloudflare Gateway)",
-          "Email anti-phishing (DMARC + anti-spoofing)",
-          "Ransomware honeypots in government networks",
-          "Threat intelligence feeds (MISP/ISACs)"
-        ]
-      }
+      "sources": [
+        {
+          "name": "MaltaToday",
+          "url": "https://www.maltatoday.com.mt/news/national/135540/cyberattacks_rose_as_malta_assumed_top_posts_secret_service_report_shows"
+        }
+      ]
     }
   ]
 }

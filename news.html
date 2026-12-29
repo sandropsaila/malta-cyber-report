@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" href="assets/eye.svg" type="image/svg+xml"/>
 <link rel="preload" href="assets/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/site.css?v=2"/>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +39,7 @@
   <p id="updated"></p>
   <p>Compiled with Claude AI from Maltese and international news, regulators and breach trackers. <a href="news.html#sources">See all sources searched</a></p>
 </div></footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
 <script>
 (async () => {
   let data;
@@ -47,7 +47,7 @@
   catch (e) { console.error(e); $('newsList').innerHTML = loadError; return; }
   $('newsList').innerHTML = (data.live_news || []).slice().sort(byDate(n => n.date)).map(n => row(n.title.replace(/^NEW — /, ''),
     `<span>${esc(n.date)}</span>${sevTag(n)}<span>${esc(n.source)}</span>`,
-    `<p>${esc(n.summary)}</p><dl class="facts">${fact('Sector', n.sector)}${fact('Malta connection', n.malta_connection, 1)}</dl><p>${src(n.url, n.source)}</p>`)).join('')
+    `<p>${esc(n.summary)}</p><dl class="facts">${fact('Sector', n.sector)}${fact('Malta connection', n.malta_connection, 1)}</dl><p>${srcs(n)}</p>`)).join('')
     || '<p class="empty">No news items yet.</p>';
   const s = data.sources_searched || [];
   $('srcCount').textContent = 'Show all ' + plural(s.length, 'source');
