@@ -30,14 +30,10 @@
 <main id="main" class="wrap narrow">
   <p class="note" role="note"><strong>Disclaimer:</strong> The content on this site is AI-generated from publicly available sources. The entities and individuals named were not contacted to verify it.</p>
   <section style="padding-top:28px"><div class="rows" id="newsList"><p class="empty">Loading news</p></div></section>
-  <section id="sources">
-    <h2>Sources searched</h2>
-    <details class="row" id="srcBox" style="margin-top:10px;border-top:2px solid var(--ink)"><summary><span class="t" id="srcCount">Show sources</span></summary><ul class="tags more" id="srcList" style="max-width:none"></ul></details>
-  </section>
 </main>
 <footer><div class="wrap">
   <p id="updated"></p>
-  <p>Compiled with Claude AI from Maltese and international news, regulators and breach trackers. <a href="news.html#sources">See all sources searched</a></p>
+  <p>Compiled with Claude AI from Maltese and international news, regulators and breach trackers.</p>
 </div></footer>
 <script src="assets/site.js?v=2"></script>
 <script>
@@ -49,11 +45,7 @@
     `<span>${esc(n.date)}</span>${sevTag(n)}<span>${esc(n.source)}</span>`,
     `<p>${esc(n.summary)}</p><dl class="facts">${fact('Sector', n.sector)}${fact('Malta connection', n.malta_connection, 1)}</dl><p>${srcs(n)}</p>`)).join('')
     || '<p class="empty">No news items yet.</p>';
-  const s = data.sources_searched || [];
-  $('srcCount').textContent = 'Show all ' + plural(s.length, 'source');
-  $('srcList').innerHTML = s.map(x => `<li>${esc(x)}</li>`).join('');
   if (data.fetched) $('updated').textContent = 'Last updated ' + updated(data.fetched);
-  if (location.hash === '#sources') { $('srcBox').open = true; $('sources').scrollIntoView(); }
 })();
 </script>
 </body>
