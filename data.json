@@ -1,6 +1,89 @@
 {
-  "fetched": "2026-08-20T18:47:48.000Z",
+  "fetched": "2026-12-29T19:05:31.000Z",
   "confirmed_incidents": [
+    {
+      "id": 20,
+      "title": "Bank of Valletta (BOV) \u2014 Customer Data Breach & Online Banking Suspension",
+      "year": "2026",
+      "month": "Dec",
+      "severity": "critical",
+      "sector": "Financial Services",
+      "type": "Data breach / Cyberattack / Service disruption",
+      "records": "Customer data breach confirmed (scope being established); internet & mobile banking suspended",
+      "summary": "On 27 December 2026, Bank of Valletta (BOV) \u2014 Malta's largest bank \u2014 detected suspicious activity linked to a cybersecurity incident and, as a precautionary measure shortly after midnight on 28 December, temporarily suspended its BOV Internet Banking and BOV Mobile Banking services. Later on 28 December, BOV chairman Gordon Cordina and CEO Kenneth Farrugia issued a video statement confirming a BREACH OF CUSTOMER DATA, with the bank still working to establish its full extent. Branches, ATMs and POS terminals remained operational. By 29 December, online banking and mobile app services remained suspended for a second day; the bank announced extended branch hours at 15 locations (including Victoria in Gozo) until 18:00, prioritised salary and pension payment processing, and temporarily suspended previously-announced cheque and over-the-counter transfer fees that were due to take effect in early January 2027. The Central Bank of Malta stepped in to assist the broader banking system with critical payment processing and operational resiliency. Finance Minister Clyde Caruana confirmed the MFSA was in direct contact with banks and that the foreign ministry was pressuring overseas service providers to help restore services. Virtu Ferries, Gozo Highspeed, and Malta Public Transport reported payment-processing problems involving BOV cards. The incident forms part of a wider week-long cyber threat campaign targeting Maltese banking infrastructure (see related APS Bank and FimBank entries).",
+      "malta_connection": "Bank of Valletta is Malta's largest bank, systemically important to the Maltese economy. The bank is majority-owned by the Government of Malta via the Ministry for Finance. BOV is the primary salary and pension disbursement channel for a significant share of Malta's workforce and retired population, making service disruption nationally significant. This is the second major cyber incident for BOV following the February 2019 \u20ac13M nation-state cyber heist.",
+      "source_name": "The Malta Independent \u00b7 Times of Malta \u00b7 Newsbook \u00b7 Malta Business Weekly \u00b7 TVM News",
+      "source_url": "https://thebusinesspicture.com/2026/12/28/bov-announces-data-breach-after-suspending-services-over-cyberattack-fears/",
+      "analysis": {
+        "prevention": "For systemically important financial institutions, cyber resilience must be designed around NIS2 Essential Entity obligations (LN 71/2025) with layered defence-in-depth: network segmentation isolating core banking from internet-facing channels, phishing-resistant MFA (FIDO2) for all privileged accounts, immutable offline backups tested regularly for ransomware recovery, and 24/7 SOC coverage with EDR on all endpoints. Given the incident occurred during the Christmas period \u2014 a known high-risk window for financial institutions \u2014 enhanced monitoring during low-staffing periods is essential. ECB guidance issued days before the incident warned specifically about AI-powered attack escalation.",
+        "detection": "BOV's detection of 'suspicious activity' within hours of the attack indicates functional SIEM/SOC capability. However, confirmation of a data breach required days of forensic investigation \u2014 a reminder that initial 'suspicious activity' alerts must trigger immediate assumption-of-breach incident response procedures rather than wait for confirmation. Public-facing communication timing (midnight-of-28-Dec initial alert; 28-Dec evening breach confirmation; 29-Dec extended branch hours) shows a measured 24-hour disclosure cadence aligned with NIS2 Article 23 (initial notification to CSIRT-Malta within 24 hours).",
+        "improvement": "Under Malta's NIS2 Order (LN 71/2025), BOV as an Essential Entity must file a full incident notification to CSIRT-Malta within 72 hours and a final report within one month. GDPR Article 33 (72-hour IDPC notification) and Article 34 (affected-data-subject notification) both apply given confirmed personal data exposure. MFSA will require incident reporting under its outsourcing and operational resilience framework. The incident should trigger a cross-sector lesson-learned exercise coordinated by CSIRT-Malta given the parallel APS Bank and FimBank disruptions \u2014 this appears to be a COORDINATED CAMPAIGN rather than isolated attacks. Industry-wide tabletop exercises for the Maltese banking sector are warranted.",
+        "monitoring_controls": [
+          "24/7 SOC with EDR on all endpoints and SIEM correlation across network, identity and endpoint telemetry",
+          "Network segmentation isolating core banking systems from internet-facing services",
+          "Phishing-resistant MFA (FIDO2/hardware keys) on all privileged accounts",
+          "Immutable offline backups with monthly restore testing",
+          "CSIRT-Malta incident notification procedures tested annually under NIS2 timelines",
+          "Enhanced monitoring during holiday periods and low-staffing windows",
+          "Threat intelligence sharing with ECB SSM and ENISA financial sector working groups",
+          "Customer communication templates pre-drafted for rapid breach disclosure"
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "title": "APS Bank \u2014 myAPS Service Suspension Amid Banking Sector Cyber Threats",
+      "year": "2026",
+      "month": "Dec",
+      "severity": "high",
+      "sector": "Financial Services",
+      "type": "Service disruption / Precautionary suspension amid cyber threat campaign",
+      "records": "No confirmed breach; service suspensions as precautionary measure",
+      "summary": "On the night of 23-24 December 2026, APS Bank temporarily suspended its myAPS internet and mobile banking services as a defensive measure following reports of coordinated cyber threats targeting Maltese banking infrastructure. Most services were restored by Christmas Eve morning, though bill payments and donations remained unavailable. On 28 December, APS restricted access to its online banking platform from OUTSIDE Malta as a further precaution, affecting Maltese workers abroad who were greeted with a 'The platform is currently unavailable' message in the mobile banking app. The APS restrictions came to light through Maltese expats on social media before being formally acknowledged. APS described its measures throughout as precautionary rather than responsive to a confirmed breach. The incident paralleled disruptions at Bank of Valletta (confirmed breach) and FimBank (service disruptions), indicating a coordinated campaign against Malta's banking sector. The MFSA was reported to be in active contact with all affected institutions.",
+      "malta_connection": "APS Bank is Malta's third-largest bank and a significant retail banking provider, serving many Maltese customers domestically and abroad. The geographic restriction (blocking access from outside Malta) specifically affected the Maltese diaspora \u2014 workers in other EU countries who rely on remote access to their home banking. APS is regulated by the Malta Financial Services Authority (MFSA) and falls under NIS2 Essential Entity obligations.",
+      "source_name": "The Malta Independent \u00b7 The Shift News \u00b7 Newsbook \u00b7 Malta Business Weekly",
+      "source_url": "https://www.independent.com.mt/articles/2026-12-24/local-news/APS-Bank-and-BOV-hit-by-outages-amid-cyber-threats-6736295746",
+      "analysis": {
+        "prevention": "APS Bank's precautionary suspension approach demonstrates mature cyber resilience \u2014 acting on threat intelligence rather than waiting for confirmed compromise. Geographic access restriction is a reasonable short-term defensive measure against distributed attack sources, though it creates customer-service friction for the diaspora. For financial institutions on NIS2 Essential Entity list, sector-wide threat intelligence sharing through CSIRT-Malta and ECB channels enables coordinated defensive posture.",
+        "detection": "Rapid service suspension within hours of threat intelligence receipt suggests effective incident response procedures and management authority to make high-impact operational decisions quickly. Transparency through official channels (website, Facebook, press statements) and proactive customer communication helped limit panic and scam opportunities.",
+        "improvement": "The 'Maltese expats affected first' angle highlights the importance of customer-impact assessment before geographic restrictions. Pre-publishing alternative access procedures (phone banking, named contact points for essential payments) ahead of such restrictions would reduce friction. Coordination with sister banks (BOV, FimBank) on timing and messaging would prevent scam opportunities exploiting the general confusion. MFSA should document lessons learned for the broader sector.",
+        "monitoring_controls": [
+          "Threat intelligence feeds from CSIRT-Malta, ECB CIRS, and private sector sources (Group-IB, Intel471)",
+          "Geo-IP based access controls with rapid activation capability",
+          "Customer communication templates in English and Maltese, pre-approved",
+          "Alternative service channels (phone banking, in-branch) tested regularly",
+          "Coordination channel with other Maltese banks for sector-wide threat response",
+          "Social media monitoring for emerging customer-reported issues"
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "title": "FimBank \u2014 Digital Service Disruption During Malta Banking Cyber Campaign",
+      "year": "2026",
+      "month": "Dec",
+      "severity": "medium",
+      "sector": "Financial Services",
+      "type": "Service disruption amid coordinated cyber threat campaign",
+      "records": "No confirmed breach publicly disclosed; digital services temporarily suspended",
+      "summary": "During the week-long cyber threat campaign targeting Maltese banking infrastructure in late December 2026, FimBank also suspended certain digital services. The bank formed part of the cluster of Maltese financial institutions (alongside Bank of Valletta and APS Bank) affected by the coordinated cyber threat targeting Malta's banking sector. HSBC Malta and BNF Bank publicly stated they remained UNAFFECTED by the campaign. MaltaToday confirmed the week-long nature of the threat campaign and FimBank's involvement among the affected institutions.",
+      "malta_connection": "FimBank plc is a Malta-licensed bank specializing in international trade finance and factoring, headquartered in St Julian's. Regulated by the MFSA. The simultaneous disruption across three Maltese banks (BOV, APS, FimBank) during a single campaign suggests a sector-targeted threat actor.",
+      "source_name": "MaltaToday",
+      "source_url": "https://www.maltatoday.com.mt/news/national/146564/cyber_threats_continue_to_disrupt_banking_services_in_malta",
+      "analysis": {
+        "prevention": "As a specialised trade finance bank, FimBank's threat surface includes SWIFT infrastructure, correspondent banking channels and trade finance platforms. Sector-wide threat intelligence sharing (via SWIFT ISAC, FS-ISAC Europe and CSIRT-Malta) is critical for smaller specialised institutions that may lack the dedicated threat intelligence resources of larger retail banks.",
+        "detection": "Participation in CSIRT-Malta coordinated defensive measures during the campaign demonstrates integration with national cyber defence infrastructure. Limited public disclosure compared to BOV and APS may reflect either smaller customer-facing impact or lower public visibility of the institution rather than different incident severity.",
+        "improvement": "For specialised banks, dependency on third-party trade finance platforms and SWIFT connectivity creates concentrated risk. Vendor cybersecurity due diligence under DORA (operational for financial entities since January 2025) and NIS2 is essential. Industry-level lessons learned from this December 2026 campaign should feed into MFSA's operational resilience supervision.",
+        "monitoring_controls": [
+          "SWIFT CSP (Customer Security Programme) assessment and attestation",
+          "FS-ISAC Europe and CSIRT-Malta threat intelligence feeds",
+          "DORA ICT risk management framework implementation",
+          "Third-party trade finance platform security assessments",
+          "Correspondent bank cyber hygiene assurance",
+          "Incident reporting to MFSA under operational resilience framework"
+        ]
+      }
+    },
     {
       "id": 19,
       "title": "Tax-MT \u2014 Play Ransomware, Listed on Dark Web Leak Site",
@@ -744,7 +827,7 @@
     "ieeexplore.ieee.org",
     "link.springer.com"
   ],
-  "last_sweep_note": "Full Nimble-augmented A-I sweep executed 20 August 2026. Sources queried: Nimble country=MT news (week & month), Nimble deep general (.com.mt/.gov.mt), Legal-ISAC RansomWatch (extracted; JS-driven \u2014 no new MT country entries), breachsense.com August 2026 page (extracted; 0 .mt domain victims found), CSIRT Malta / CIPD / MDIA / MITA advisories, NIS2 & CRA reporting frameworks. No new confirmed incidents beyond the 17 already listed. Tax-MT/Play (July 2026) remains the most recent verified Malta breach. Regulatory context: CRA reporting obligations enter into force 11 September 2026.",
+  "last_sweep_note": "Full A-I + Nimble sweep executed 29 December 2026. MAJOR DISCOVERY: Coordinated week-long cyber threat campaign targeting Malta's banking sector (23-29 Dec 2026): (1) BOV CONFIRMED CUSTOMER DATA BREACH \u2014 online and mobile banking suspended since 28 Dec, CBM stepped in to assist payment processing, branches extended hours, salary/pension payments prioritised; (2) APS Bank precautionary myAPS suspensions on 23-24 Dec and 28 Dec (geo-blocked from outside Malta); (3) FimBank digital service disruptions. HSBC Malta and BNF Bank unaffected. Context: ECB issued AI-cyberattack warning 22 Dec; Italy warned of AI hacking Christmas risk; Portugal's CGD was hit days earlier. Also noted (Oct 2026): MITA confirmed NO government data breach from PHP security flaws. Previously-tracked Tax-MT/Play (Jul 2026) remains the most recent prior incident.",
   "key_statistics": [
     {
       "id": "idpc-breach-notifications-2018-2023",
