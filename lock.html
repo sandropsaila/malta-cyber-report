@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Malta Cyber Report — Access</title>
+<meta name="description" content="Access gate for the Malta Cyber Report."/>
+<meta name="theme-color" content="#0b1d3a"/>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="icon" href="assets/eye.svg" type="image/svg+xml"/>
+<link rel="preload" href="assets/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="assets/site.css?v=2"/>
+<style>
+  html,body{height:100%}
+  body.lock{background:var(--ink);color:#fff;display:flex;flex-direction:column;min-height:100vh;margin:0}
+  .lock-main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+  .lock-card{width:100%;max-width:420px;text-align:center}
+  .lock-brand{display:inline-block;font-weight:700;font-size:1.0625rem;color:#fff;text-decoration:none;letter-spacing:.02em;margin-bottom:28px}
+  .lock-brand .accent{color:var(--yellow)}
+  .lock h1{color:#fff;font-weight:700;font-size:clamp(1.5rem,1.1rem + 1.6vw,2rem);letter-spacing:-.012em;margin-bottom:10px}
+  .lock-sub{color:#c9d5e5;font-size:.9375rem;margin-bottom:28px}
+  .pin-row{display:flex;gap:12px;justify-content:center;margin:18px 0 10px}
+  .pin-box{width:56px;height:68px;border:1px solid #6d83a3;border-radius:6px;background:rgba(255,255,255,.04);color:#fff;font:600 1.75rem/1 Archivo,system-ui,sans-serif;text-align:center;caret-color:var(--yellow);transition:border-color .15s,background .15s}
+  .pin-box:focus{outline:none;border-color:var(--yellow);background:rgba(255,194,26,.08)}
+  .pin-box.filled{border-color:#fff}
+  .pin-row.err .pin-box{border-color:var(--red);animation:shake .35s ease-in-out}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  .pin-msg{min-height:1.4em;font-size:.875rem;color:#c9d5e5;margin-top:6px}
+  .pin-msg.err{color:#ff8a7a}
+  .lock-submit{margin-top:22px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:0;border-radius:4px;background:var(--yellow);color:var(--ink);font-weight:700;font-size:1rem;cursor:pointer;letter-spacing:.02em}
+  .lock-submit:disabled{opacity:.5;cursor:not-allowed}
+  .lock-submit:not(:disabled):hover{filter:brightness(1.05)}
+  .lock-foot{padding:16px 20px;text-align:center;font-size:.8125rem;color:#9fb2ca}
+  .lock-stripes{height:6px;background:linear-gradient(90deg,var(--yellow) 0 33.33%,var(--red) 33.33% 66.66%,#1b62d1 66.66%)}
+  @media (max-width:420px){.pin-box{width:48px;height:60px;font-size:1.5rem}.pin-row{gap:8px}}
+</style>
+</head>
+<body class="lock">
+  <main class="lock-main">
+    <div class="lock-card">
+      <a href="lock.html" class="lock-brand">Malta Cyber <span class="accent">Report</span></a>
+      <h1>Enter access code</h1>
+      <p class="lock-sub">This register is restricted. Enter the four-digit code to continue.</p>
+
+      <form id="pinForm" autocomplete="off" novalidate>
+        <div class="pin-row" id="pinRow" role="group" aria-label="Access code">
+          <input class="pin-box" type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code" pattern="[0-9]"/>
+          <input class="pin-box" type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 2" pattern="[0-9]"/>
+          <input class="pin-box" type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 3" pattern="[0-9]"/>
+          <input class="pin-box" type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 4" pattern="[0-9]"/>
+        </div>
+        <p class="pin-msg" id="pinMsg" aria-live="polite">&nbsp;</p>
+        <button type="submit" class="lock-submit" id="pinSubmit" disabled>Unlock</button>
+      </form>
+    </div>
+  </main>
+  <div class="lock-stripes" aria-hidden="true"></div>
+  <footer class="lock-foot">Malta Cyber Report · Restricted preview</footer>
+
+<script>
+(function(){
+  // === CHANGE THIS VALUE TO SET YOUR PIN ===
+  var ACCESS_PIN = "2026";
+  // =========================================
+
+  var STORAGE_KEY = "mcr_access_v1";
+  var boxes = document.querySelectorAll(".pin-box");
+  var row = document.getElementById("pinRow");
+  var msg = document.getElementById("pinMsg");
+  var submit = document.getElementById("pinSubmit");
+  var form = document.getElementById("pinForm");
+
+  // If already unlocked, go straight through
+  try {
+    if (sessionStorage.getItem(STORAGE_KEY) === "1" || localStorage.getItem(STORAGE_KEY) === "1") {
+      var next = new URLSearchParams(location.search).get("next") || "index.html";
+      // only allow same-site next
+      if (!/^(index|news|incident)\.html/i.test(next)) next = "index.html";
+      location.replace(next);
+      return;
+    }
+  } catch(e){}
+
+  function readPin(){
+    var v = "";
+    boxes.forEach(function(b){ v += (b.value||"").replace(/\D/g,""); });
+    return v;
+  }
+  function updateState(){
+    boxes.forEach(function(b){ b.classList.toggle("filled", !!b.value); });
+    submit.disabled = readPin().length !== 4;
+  }
+  function clearError(){
+    row.classList.remove("err");
+    if (msg.classList.contains("err")) { msg.classList.remove("err"); msg.innerHTML = "&nbsp;"; }
+  }
+
+  boxes.forEach(function(b, i){
+    b.addEventListener("input", function(e){
+      clearError();
+      b.value = (b.value||"").replace(/\D/g,"").slice(0,1);
+      if (b.value && i < boxes.length - 1) boxes[i+1].focus();
+      updateState();
+      if (readPin().length === 4) form.requestSubmit();
+    });
+    b.addEventListener("keydown", function(e){
+      if (e.key === "Backspace" && !b.value && i > 0) { boxes[i-1].focus(); e.preventDefault(); }
+      else if (e.key === "ArrowLeft" && i > 0) { boxes[i-1].focus(); e.preventDefault(); }
+      else if (e.key === "ArrowRight" && i < boxes.length - 1) { boxes[i+1].focus(); e.preventDefault(); }
+    });
+    b.addEventListener("paste", function(e){
+      var t = (e.clipboardData || window.clipboardData).getData("text") || "";
+      var digits = t.replace(/\D/g,"").slice(0,4);
+      if (!digits) return;
+      e.preventDefault();
+      clearError();
+      for (var j = 0; j < boxes.length; j++) boxes[j].value = digits[j] || "";
+      updateState();
+      var nextEmpty = Array.prototype.find.call(boxes, function(x){ return !x.value; });
+      (nextEmpty || boxes[boxes.length-1]).focus();
+      if (readPin().length === 4) form.requestSubmit();
+    });
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var pin = readPin();
+    if (pin.length !== 4) return;
+    if (pin === ACCESS_PIN) {
+      try { sessionStorage.setItem(STORAGE_KEY, "1"); } catch(e){}
+      msg.classList.remove("err"); msg.textContent = "Access granted. Loading…";
+      var next = new URLSearchParams(location.search).get("next") || "index.html";
+      if (!/^(index|news|incident)\.html/i.test(next)) next = "index.html";
+      setTimeout(function(){ location.replace(next); }, 180);
+    } else {
+      row.classList.add("err");
+      msg.classList.add("err"); msg.textContent = "Incorrect code. Try again.";
+      boxes.forEach(function(b){ b.value = ""; });
+      updateState();
+      boxes[0].focus();
+    }
+  });
+
+  // Autofocus first box
+  setTimeout(function(){ boxes[0].focus(); }, 60);
+})();
+</script>
+</body>
+</html>
