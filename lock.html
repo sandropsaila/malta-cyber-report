@@ -38,10 +38,6 @@
 <body class="lock">
   <main class="lock-main">
     <div class="lock-card">
-      <a href="lock.html" class="lock-brand">Malta Cyber <span class="accent">Report</span></a>
-      <h1>Enter access code</h1>
-      <p class="lock-sub">This register is restricted. Enter the four-digit code to continue.</p>
-
       <form id="pinForm" autocomplete="off" novalidate>
         <div class="pin-row" id="pinRow" role="group" aria-label="Access code">
           <input class="pin-box" type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code" pattern="[0-9]"/>
@@ -49,13 +45,10 @@
           <input class="pin-box" type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 3" pattern="[0-9]"/>
           <input class="pin-box" type="tel" inputmode="numeric" maxlength="1" aria-label="Digit 4" pattern="[0-9]"/>
         </div>
-        <p class="pin-msg" id="pinMsg" aria-live="polite">&nbsp;</p>
-        <button type="submit" class="lock-submit" id="pinSubmit" disabled>Unlock</button>
       </form>
     </div>
   </main>
   <div class="lock-stripes" aria-hidden="true"></div>
-  <footer class="lock-foot">Malta Cyber Report · Restricted preview</footer>
 
 <script>
 (function(){
@@ -66,8 +59,6 @@
   var STORAGE_KEY = "mcr_access_v1";
   var boxes = document.querySelectorAll(".pin-box");
   var row = document.getElementById("pinRow");
-  var msg = document.getElementById("pinMsg");
-  var submit = document.getElementById("pinSubmit");
   var form = document.getElementById("pinForm");
 
   // If already unlocked, go straight through
@@ -88,11 +79,9 @@
   }
   function updateState(){
     boxes.forEach(function(b){ b.classList.toggle("filled", !!b.value); });
-    submit.disabled = readPin().length !== 4;
   }
   function clearError(){
     row.classList.remove("err");
-    if (msg.classList.contains("err")) { msg.classList.remove("err"); msg.innerHTML = "&nbsp;"; }
   }
 
   boxes.forEach(function(b, i){
@@ -128,13 +117,11 @@
     if (pin.length !== 4) return;
     if (pin === ACCESS_PIN) {
       try { sessionStorage.setItem(STORAGE_KEY, "1"); } catch(e){}
-      msg.classList.remove("err"); msg.textContent = "Access granted. Loading…";
       var next = new URLSearchParams(location.search).get("next") || "index.html";
       if (!/^(index|news|incident)\.html/i.test(next)) next = "index.html";
-      setTimeout(function(){ location.replace(next); }, 180);
+      setTimeout(function(){ location.replace(next); }, 120);
     } else {
       row.classList.add("err");
-      msg.classList.add("err"); msg.textContent = "Incorrect code. Try again.";
       boxes.forEach(function(b){ b.value = ""; });
       updateState();
       boxes[0].focus();
